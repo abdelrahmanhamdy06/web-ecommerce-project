@@ -23,9 +23,9 @@ University project for **Web Programming (Fall 2026)** — Faculty of Computers 
 
 | # | Member | Role | Branch | Assigned Files |
 |---|--------|------|--------|----------------|
-| 1 | [Name] | Team Leader & Landing Top | `landing-top` | `css/variables.css`, `css/global.css`, `css/landing-top.css`, `js/theme.js`, `index.html` (Top), `README.md` |
-| 2 | [Name] | Landing Page (Bottom) & Footer | `landing-bottom` | `index.html` (Bottom), `css/landing-bottom.css` |
-| 3 | [Name] | Products, Data & Product Images | `products-page` | `js/data.js`, `pages/products.html`, `css/products.css`, `assets/images/prod-*` |
+| 1 | [Abdelrahman] | Team Leader & Landing Top | `landing-top` | `css/variables.css`, `css/global.css`, `css/landing-top.css`, `js/theme.js`, `index.html` (Top), `README.md` |
+| 2 | [Hana] | Landing Page (Bottom) & Footer | `landing-bottom` | `index.html` (Bottom), `css/landing-bottom.css` |
+| 3 | [Malak] | Products, Data & Product Images | `products-page` | `js/data.js`, `pages/products.html`, `css/products.css`, `assets/images/prod-*` |
 | 4 | [Name] | Product Details Page | `product-details` | `pages/product-details.html`, `css/product-details.css` |
 | 5 | [Name] | Cart, Checkout & Navbar Badge | `cart-page` | `pages/cart.html`, `js/cart.js`, `css/cart.css` |
 | 6 | [Name] | Auth & Navbar Login State | `auth-page` | `pages/auth.html`, `js/auth.js`, `css/auth.css` |
