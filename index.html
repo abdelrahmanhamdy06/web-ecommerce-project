@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts: Figma Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Playfair+Display+SC:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <title>Home | E-Commerce</title>
   <link rel="icon" href="assets/icons/favicon.ico" />
   <link rel="stylesheet" href="css/variables.css" />
@@ -13,7 +20,159 @@
 <body>
   <!-- Top sections (Member 1) -->
 
+  
   <!-- Bottom sections (Member 2) -->
+  
+  <main class="landing-bottom">
+    <!-- سكشن آراء العملاء / Testimonials -->
+    <section class="lb-section lb-testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="lb-container">
+        <div class="lb-section-header">
+          <div>
+            <span class="lb-eyebrow">Testimonials</span>
+            <h2 id="testimonials-heading" class="lb-heading">What Our Clients Say</h2>
+          </div>
+          <div class="lb-slider-controls" aria-label="Testimonials navigation">
+            <button type="button" class="lb-arrow-btn" aria-label="Previous testimonial">&#8592;</button>
+            <button type="button" class="lb-arrow-btn" aria-label="Next testimonial">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="lb-testimonials-grid">
+          <article class="lb-card lb-testimonial-card">
+            <div class="lb-testimonial-top">
+              <div class="lb-reviewer">
+                <img
+                  src="assets/images/client-1.jpg"
+                  alt="Customer portrait"
+                  width="48"
+                  height="48"
+                  class="lb-avatar"
+                />
+                <div>
+                  <h3 class="lb-reviewer-name">Customer Name 1</h3>
+                  <p class="lb-reviewer-meta">Verified Buyer • 22 Reviews</p>
+                </div>
+              </div>
+              <span class="lb-badge-mark" aria-hidden="true">★</span>
+            </div>
+            <p class="lb-quote">
+              “Great product quality, fast delivery, and smooth shopping experience from start to finish.”
+            </p>
+          </article>
+
+          <article class="lb-card lb-testimonial-card">
+            <div class="lb-testimonial-top">
+              <div class="lb-reviewer">
+                <img
+                  src="assets/images/client-2.jpg"
+                  alt="Customer portrait"
+                  width="48"
+                  height="48"
+                  class="lb-avatar"
+                />
+                <div>
+                  <h3 class="lb-reviewer-name">Customer Name 2</h3>
+                  <p class="lb-reviewer-meta">Verified Buyer • 18 Reviews</p>
+                </div>
+              </div>
+              <span class="lb-badge-mark" aria-hidden="true">★</span>
+            </div>
+            <p class="lb-quote">
+              “Attention to detail and reliable customer support made every order effortless.”
+            </p>
+          </article>
+        </div>
+
+        <div class="lb-dots" aria-hidden="true">
+          <span class="lb-dot lb-dot--active"></span>
+          <span class="lb-dot"></span>
+          <span class="lb-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- سكشن الفروع أو مناطق الخدمة / Service Areas -->
+    <section class="lb-section lb-locations" id="locations" aria-labelledby="locations-heading">
+      <div class="lb-container">
+        <span class="lb-eyebrow">Service Areas</span>
+        <h2 id="locations-heading" class="lb-heading">Explore Our Store Locations</h2>
+        <p class="lb-subtext">
+          Browse our flagship stores and local pickup hubs designed for fast and convenient order fulfillment.
+        </p>
+
+        <div class="lb-showcase-row">
+          <div class="lb-side-thumb lb-side-thumb--left" aria-hidden="true"></div>
+          <div class="lb-main-showcase">
+            <img
+              src="assets/images/store-location.jpg"
+              alt="Featured store location"
+              width="640"
+              height="360"
+              class="lb-showcase-img"
+            />
+            <span class="lb-showcase-caption">Flagship Store</span>
+          </div>
+          <div class="lb-side-thumb lb-side-thumb--right" aria-hidden="true"></div>
+        </div>
+
+        <div class="lb-find-location">
+          <span class="lb-eyebrow">Find</span>
+          <h3 class="lb-subheading">Your Location</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- بانر الدعوة لاتخاذ إجراء / CTA Banner -->
+    <section class="lb-cta-section" aria-label="Call to action">
+      <div class="lb-container lb-cta-box">
+        <p class="lb-cta-text">
+          Discover curated products tailored to your daily routine and enjoy seamless delivery.
+        </p>
+        <a href="pages/products.html" class="lb-cta-btn">Explore Products</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر الموحد / Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">LOGO</a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/products.html">Products</a></li>
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="#locations">Locations</a></li>
+            <li><a href="pages/cart.html">Cart</a></li>
+            <li><a href="pages/auth.html">Account</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <p class="footer-contact-title">Contact Info</p>
+          <p>+20 100 000 0000</p>
+          <p>support@store-example.com</p>
+          <p>Alexandria, Egypt</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 E-Commerce Store. All Rights Reserved.</p>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="#top" aria-label="LinkedIn">in</a>
+          <a href="#top" aria-label="Instagram">ig</a>
+          <a href="#top" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+   
 
   <script src="js/theme.js"></script>
   <script src="js/cart.js"></script>
