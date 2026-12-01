@@ -1,0 +1,74 @@
+/* =========================================
+   Design System Variables (From Figma)
+   ========================================= */
+
+:root,
+[data-theme="light"] {
+  /* Colors - Light Mode */
+  --bg-page: #f7f7f7;
+  --bg-card: rgba(29, 29, 29, 0.03);
+  --bg-surface: rgba(29, 29, 29, 0.1);
+  --text-primary: #1d1d1d;
+  --text-muted: rgba(29, 29, 29, 0.7);
+  --accent-color: #ffa600;
+
+  /* Buttons */
+  --btn-bg: #1d1d1d;
+  --btn-text: #ffffff;
+
+  /* Footer */
+  --footer-bg: #ffffff;
+  --footer-text: #1d1d1d;
+  --footer-bottom-bg: #23262d;
+  --footer-bottom-text: #ffffff;
+
+  /* Borders */
+  --border-color: rgba(29, 29, 29, 0.12);
+
+  /* Typography */
+  --font-logo: "Playfair Display SC", serif;
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Raleway", sans-serif;
+
+  --fs-hero: 42px;
+  --fs-logo: 40px;
+  --fs-h2: 26px;
+  --fs-subtitle: 17px;
+  --fs-body: 16px;
+  --lh-body: 27px;
+
+  /* Layout & Spacing */
+  --page-width: 1280px;
+  --container-width: 1120px;
+  --container-padding: 80px;
+  --nav-padding: 59px;
+  --footer-height: 276px;
+
+  /* Components */
+  --radius-md: 10px;
+  --btn-height: 42px;
+  --btn-padding: 8px 16px;
+}
+
+[data-theme="dark"] {
+  /* Colors - Dark Mode */
+  --bg-page: #23262d;
+  --bg-card: rgba(255, 255, 255, 0.24);
+  --bg-surface: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.75);
+  --accent-color: #ffa600;
+
+  /* Buttons */
+  --btn-bg: #ffffff;
+  --btn-text: #1d1d1d;
+
+  /* Footer */
+  --footer-bg: #ffffff;
+  --footer-text: #1d1d1d;
+  --footer-bottom-bg: #23262d;
+  --footer-bottom-text: #ffffff;
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.15);
+}
