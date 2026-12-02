@@ -1,0 +1,50 @@
+name: Sync Main to Team Branches
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync-branches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge main into all branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin
+
+          BRANCHES="landing-top landing-bottom products-page product-details cart-page auth-page about-and-assets"
+          CONFLICTS=""
+          NL=$'\n'
+
+          for branch in $BRANCHES; do
+            if git show-ref --verify --quiet refs/remotes/origin/$branch; then
+              git checkout -B "$branch" "origin/$branch"
+              if git merge origin/main --no-edit; then
+                git push origin "$branch"
+              else
+                echo "Conflict in $branch - skipped"
+                git merge --abort
+                CONFLICTS="${CONFLICTS}- ${branch}${NL}"
+              fi
+            fi
+          done
+
+          if [ -n "$CONFLICTS" ]; then
+            MSG=$(printf "Merge conflict detected while syncing from main in:\n%s\nPlease resolve manually or send your file to the Team Leader." "$CONFLICTS")
+            gh issue create --title "⚠️ Merge Conflict in Team Branches" --body "$MSG"
+            exit 1
+          fi
