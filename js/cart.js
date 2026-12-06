@@ -95,6 +95,7 @@ function renderCart() {
   const isEmpty = lines.length === 0;
   document.getElementById("cart-empty").hidden = !isEmpty;
   document.getElementById("cart-layout").hidden = isEmpty;
+  if (isEmpty) document.getElementById("cart-checkout").hidden = true;
 
   itemsBox.innerHTML = lines
     .map(
@@ -145,4 +146,69 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!itemsBox) return;
   itemsBox.addEventListener("click", handleCartClick);
   renderCart();
+});
+
+// ========== Checkout ==========
+
+const PHONE_PATTERN = /^\+?[0-9]{10,15}$/;
+
+function setFieldError(fieldId, message) {
+  document.getElementById(fieldId + "-error").textContent = message;
+  document.getElementById(fieldId).classList.toggle("cart-input-invalid", Boolean(message));
+}
+
+function validateCheckoutForm() {
+  const name = document.getElementById("cart-name").value.trim();
+  const phone = document.getElementById("cart-phone").value.replace(/[\s-]/g, "");
+  const address = document.getElementById("cart-address").value.trim();
+  let isValid = true;
+
+  if (name.length < 3) {
+    setFieldError("cart-name", "Please enter your full name (at least 3 characters).");
+    isValid = false;
+  }
+  if (!PHONE_PATTERN.test(phone)) {
+    setFieldError("cart-phone", "Please enter a valid phone number (10-15 digits).");
+    isValid = false;
+  }
+  if (address.length < 10) {
+    setFieldError("cart-address", "Please enter your full address (at least 10 characters).");
+    isValid = false;
+  }
+  return isValid;
+}
+
+function showCheckoutForm() {
+  const section = document.getElementById("cart-checkout");
+  section.hidden = false;
+  section.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("cart-name").focus({ preventScroll: true });
+}
+
+function handleCheckoutSubmit(event) {
+  event.preventDefault();
+  if (getCart().length === 0) return;
+  if (!validateCheckoutForm()) return;
+
+  const orderNumber = "ORD-" + Date.now().toString().slice(-6);
+  clearCart();
+  event.target.reset();
+  renderCart();
+
+  document.getElementById("cart-checkout").hidden = true;
+  document.getElementById("cart-empty").hidden = true;
+  document.getElementById("cart-order-number").textContent = orderNumber;
+  document.getElementById("cart-success").hidden = false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("cart-checkout-form");
+  if (!form) return;
+
+  document.getElementById("cart-checkout-btn").addEventListener("click", showCheckoutForm);
+  form.addEventListener("submit", handleCheckoutSubmit);
+
+  form.querySelectorAll("input, textarea").forEach((field) => {
+    field.addEventListener("input", () => setFieldError(field.id, ""));
+  });
 });
