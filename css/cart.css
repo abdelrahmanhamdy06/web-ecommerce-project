@@ -1,0 +1,356 @@
+/* =========================================
+   Cart page styles
+   Colors, fonts and sizes come from variables.css,
+   so Light & Dark mode work automatically.
+   ========================================= */
+
+/* Base styles for this page
+   (can be removed if Member 1 adds them to global.css) */
+body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+}
+
+.cart-main {
+    box-sizing: border-box;
+    max-width: var(--page-width);
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 48px var(--container-padding) 80px;
+}
+
+/* display: grid / flex below would override the `hidden` attribute,
+   so we force it to win inside the cart page */
+.cart-main [hidden] {
+    display: none !important;
+}
+
+.cart-title {
+    margin: 0 0 32px;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+}
+
+.cart-empty {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* ---------- Layout: items + summary ---------- */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+    align-items: start;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---------- Cart item ---------- */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 96px 1fr auto auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.cart-item-img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+}
+
+.cart-item-name {
+    margin: 0 0 4px;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cart-item-price {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.cart-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-qty-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cart-qty-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.cart-qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.cart-item-subtotal {
+    min-width: 72px;
+    margin: 0;
+    text-align: right;
+    font-weight: 700;
+}
+
+.cart-remove-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cart-remove-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* ---------- Order summary ---------- */
+
+.cart-summary {
+    position: sticky;
+    top: 24px;
+    padding: 24px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.cart-summary-title {
+    margin: 0 0 16px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    color: var(--text-muted);
+}
+
+.cart-summary-total {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+.cart-checkout-btn,
+.cart-place-order-btn {
+    width: 100%;
+    height: var(--btn-height);
+    padding: var(--btn-padding);
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.cart-checkout-btn {
+    margin-top: 16px;
+}
+
+.cart-checkout-btn:hover,
+.cart-place-order-btn:hover {
+    opacity: 0.85;
+}
+
+/* ---------- Checkout form & success message ---------- */
+
+.cart-checkout,
+.cart-success {
+    box-sizing: border-box;
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 32px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.cart-checkout-title,
+.cart-success-title {
+    margin: 0 0 24px;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+}
+
+.cart-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.cart-field label {
+    font-weight: 600;
+}
+
+.cart-field input,
+.cart-field textarea,
+.cart-field select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--fs-body);
+}
+
+.cart-field textarea {
+    resize: vertical;
+}
+
+.cart-field input:focus-visible,
+.cart-field textarea:focus-visible,
+.cart-field select:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+}
+
+/* Validation errors.
+   --color-error is not in variables.css yet: ask Member 1 to add it,
+   then remove the fallback after the comma. */
+.cart-field .cart-input-invalid {
+    border-color: var(--color-error, #d93025);
+}
+
+.cart-error {
+    min-height: 1em;
+    color: var(--color-error, #d93025);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.cart-success {
+    text-align: center;
+}
+
+.cart-success-text {
+    margin: 0 0 24px;
+    color: var(--text-muted);
+}
+
+.cart-success-text strong {
+    color: var(--text-primary);
+}
+
+.cart-success-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--btn-height);
+    padding: var(--btn-padding);
+    border-radius: var(--radius-md);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cart-success-link:hover {
+    opacity: 0.85;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .cart-main {
+        padding: 32px 20px 56px;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .cart-item {
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+    }
+
+    .cart-item-img {
+        grid-row: span 4;
+        width: 72px;
+        height: 72px;
+    }
+
+    .cart-item-info,
+    .cart-item-qty,
+    .cart-item-subtotal,
+    .cart-remove-btn {
+        grid-column: 2;
+    }
+
+    .cart-item-subtotal {
+        text-align: left;
+    }
+
+    .cart-remove-btn {
+        justify-self: start;
+    }
+
+    .cart-checkout,
+    .cart-success {
+        padding: 20px;
+    }
+}
