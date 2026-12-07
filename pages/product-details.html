@@ -1,32 +1,402 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Details | E-Commerce</title>
-  <link rel="icon" href="../assets/icons/favicon.ico" />
-  <link rel="stylesheet" href="../css/variables.css" />
-  <link rel="stylesheet" href="../css/global.css" />
-  <link rel="stylesheet" href="../css/product-details.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-/>
-</head>
-<body>
-  <!-- Shared Navbar -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details</title>
 
-  <main class="product-details-main">
-    <!-- Selected product details & related products go here -->
-  </main>
+    <!-- Shared files (owned by Member 1 - DO NOT edit them) -->
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <!-- My page CSS (Member 4) -->
+    <link rel="stylesheet" href="../css/product-details.css" />
+  </head>
 
-  <!-- Shared Footer -->
+  <body class="pd-body">
+    <!-- =====================================================================
+         NAVBAR: TEMPORARY PLACEHOLDER.
+         Replace this whole <header> with the "One Agreed Snippet" navbar
+         from Member 1 (Abdelrahman) once he shares it. Nothing else on
+         the page depends on it.
+         ===================================================================== -->
+    <header class="pd-temp-nav">
+      <a class="pd-temp-nav__logo" href="../index.html">ShopName</a>
+      <nav class="pd-temp-nav__links" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart</a>
+        <a href="auth.html">Login</a>
+      </nav>
+    </header>
+    <!-- ================= END NAVBAR PLACEHOLDER ================= -->
 
-  <script src="../js/theme.js"></script>
-  <script src="../js/data.js"></script>
-  <script src="../js/cart.js"></script>
-  <script src="../js/auth.js"></script>
-</body>
+    <main class="pd-main">
+      <!-- Breadcrumb -->
+      <nav class="pd-breadcrumb" aria-label="Breadcrumb" id="pd-breadcrumb"></nav>
+
+      <!-- Product (filled by JavaScript) -->
+      <section id="pd-product" class="pd-product" aria-live="polite">
+        <p class="pd-loading">Loading product...</p>
+      </section>
+
+      <!-- Related products (filled by JavaScript) -->
+      <section id="pd-related" class="pd-related" hidden>
+        <h2 class="pd-related__title">Related Products</h2>
+        <div id="pd-related-grid" class="pd-related__grid"></div>
+      </section>
+    </main>
+
+    <!-- Toast message -->
+    <div id="pd-toast" class="pd-toast" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         FOOTER: TEMPORARY PLACEHOLDER.
+         Replace with the agreed footer snippet (Member 2 / Hana).
+         ===================================================================== -->
+    <footer class="pd-temp-footer">
+      <p>&copy; 2026 ShopName. All rights reserved.</p>
+    </footer>
+    <!-- ================= END FOOTER PLACEHOLDER ================= -->
+
+    <!-- Shared scripts (owned by other members) -->
+    <script src="../js/theme.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+
+    <!-- My page logic (Member 4) -->
+    <script>
+      (function () {
+        'use strict';
+
+        /* ---------------------------------------------------------------
+         * SETTINGS
+         * ------------------------------------------------------------- */
+        var CURRENCY = '$'; // change if the team picks another currency
+        var MAX_QTY_DEFAULT = 10; // used when the product has no "stock"
+        var RELATED_COUNT = 4;
+        var PRODUCTS_PAGE = 'products.html';
+
+        /* ---------------------------------------------------------------
+         * DATA: reads the products array from js/data.js (Member 3).
+         * Supports a few common variable names. If data.js is missing,
+         * a small demo list is used so the page can still be tested.
+         * ------------------------------------------------------------- */
+        function loadProducts() {
+          if (typeof products !== 'undefined' && Array.isArray(products)) return products;
+          if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) return PRODUCTS;
+          if (typeof productsData !== 'undefined' && Array.isArray(productsData)) return productsData;
+          if (Array.isArray(window.products)) return window.products;
+          console.warn('[product-details] data.js not found - using DEMO data.');
+          return [
+            { id: 1, name: 'Demo Product One', price: 49.99, category: 'Electronics', image: '', description: 'Demo description. Real data comes from js/data.js.' },
+            { id: 2, name: 'Demo Product Two', price: 29.5, category: 'Electronics', image: '', description: 'Another demo product.' },
+            { id: 3, name: 'Demo Product Three', price: 19.0, category: 'Fashion', image: '', description: 'Another demo product.' },
+            { id: 4, name: 'Demo Product Four', price: 89.0, category: 'Electronics', image: '', description: 'Another demo product.' },
+            { id: 5, name: 'Demo Product Five', price: 12.0, category: 'Home', image: '', description: 'Another demo product.' }
+          ];
+        }
+
+        /* ---------------------------------------------------------------
+         * HELPERS
+         * ------------------------------------------------------------- */
+        var PLACEHOLDER_IMG =
+          'data:image/svg+xml;utf8,' +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">' +
+              '<rect width="600" height="600" fill="#e5e7eb"/>' +
+              '<text x="300" y="310" font-family="Arial" font-size="28" text-anchor="middle" fill="#9ca3af">No image</text>' +
+              '</svg>'
+          );
+
+        function escapeHTML(value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function formatPrice(n) {
+          var num = Number(n);
+          if (isNaN(num)) return CURRENCY + '0.00';
+          return CURRENCY + num.toFixed(2);
+        }
+
+        // Image paths in data.js are written relative to the project root
+        // (e.g. "assets/images/x.jpg"). This page is inside /pages/, so
+        // we add "../" when needed.
+        function resolveImg(src) {
+          if (!src) return PLACEHOLDER_IMG;
+          if (/^(https?:|data:|\/|\.\.\/)/i.test(src)) return src;
+          return '../' + src.replace(/^\.\//, '');
+        }
+
+        function getImages(p) {
+          if (Array.isArray(p.images) && p.images.length) return p.images;
+          return [p.image];
+        }
+
+        function getMaxQty(p) {
+          var s = Number(p.stock);
+          return !isNaN(s) && s > 0 ? s : MAX_QTY_DEFAULT;
+        }
+
+        function isOutOfStock(p) {
+          return p.stock !== undefined && p.stock !== null && Number(p.stock) === 0;
+        }
+
+        function ratingStars(rating) {
+          var r = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+          return '\u2605'.repeat(r) + '\u2606'.repeat(5 - r);
+        }
+
+        var toastTimer = null;
+        function showToast(message, isError) {
+          var el = document.getElementById('pd-toast');
+          el.textContent = message;
+          el.classList.toggle('pd-toast--error', !!isError);
+          el.classList.add('pd-toast--show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.classList.remove('pd-toast--show');
+          }, 2500);
+        }
+
+        /* ---------------------------------------------------------------
+         * RENDER: breadcrumb
+         * ------------------------------------------------------------- */
+        function renderBreadcrumb(product) {
+          var nav = document.getElementById('pd-breadcrumb');
+          var html =
+            '<a href="../index.html">Home</a><span aria-hidden="true">/</span>' +
+            '<a href="' + PRODUCTS_PAGE + '">Products</a><span aria-hidden="true">/</span>';
+          if (product) {
+            html += '<span class="pd-breadcrumb__current" aria-current="page">' + escapeHTML(product.name) + '</span>';
+          } else {
+            html += '<span class="pd-breadcrumb__current" aria-current="page">Not found</span>';
+          }
+          nav.innerHTML = html;
+        }
+
+        /* ---------------------------------------------------------------
+         * RENDER: not found
+         * ------------------------------------------------------------- */
+        function renderNotFound() {
+          document.title = 'Product not found';
+          renderBreadcrumb(null);
+          document.getElementById('pd-product').innerHTML =
+            '<div class="pd-empty">' +
+            '<h1 class="pd-empty__title">Product not found</h1>' +
+            '<p class="pd-empty__text">Sorry, we could not find the product you are looking for.</p>' +
+            '<a class="pd-btn pd-btn--primary" href="' + PRODUCTS_PAGE + '">Browse all products</a>' +
+            '</div>';
+        }
+
+        /* ---------------------------------------------------------------
+         * RENDER: product details
+         * ------------------------------------------------------------- */
+        function renderProduct(product) {
+          document.title = product.name + ' | Product Details';
+          renderBreadcrumb(product);
+
+          var images = getImages(product);
+          var outOfStock = isOutOfStock(product);
+          var maxQty = getMaxQty(product);
+
+          var thumbs = '';
+          if (images.length > 1) {
+            thumbs = '<div class="pd-gallery__thumbs">';
+            images.forEach(function (img, i) {
+              thumbs +=
+                '<button type="button" class="pd-gallery__thumb' + (i === 0 ? ' is-active' : '') + '" data-index="' + i + '" aria-label="Show image ' + (i + 1) + '">' +
+                '<img src="' + escapeHTML(resolveImg(img)) + '" alt="" />' +
+                '</button>';
+            });
+            thumbs += '</div>';
+          }
+
+          var ratingHTML = '';
+          if (product.rating !== undefined && product.rating !== null && product.rating !== '') {
+            ratingHTML =
+              '<div class="pd-info__rating" aria-label="Rating ' + escapeHTML(product.rating) + ' out of 5">' +
+              '<span class="pd-info__stars" aria-hidden="true">' + ratingStars(product.rating) + '</span>' +
+              '<span class="pd-info__rating-num">' + escapeHTML(product.rating) + '</span>' +
+              '</div>';
+          }
+
+          var availability = outOfStock
+            ? '<span class="pd-badge pd-badge--out">Out of stock</span>'
+            : '<span class="pd-badge pd-badge--in">In stock</span>';
+
+          var html =
+            '<div class="pd-gallery">' +
+            '<div class="pd-gallery__main"><img id="pd-main-img" src="' + escapeHTML(resolveImg(images[0])) + '" alt="' + escapeHTML(product.name) + '" /></div>' +
+            thumbs +
+            '</div>' +
+            '<div class="pd-info">' +
+            '<span class="pd-info__category">' + escapeHTML(product.category || 'General') + '</span>' +
+            '<h1 class="pd-info__name">' + escapeHTML(product.name) + '</h1>' +
+            ratingHTML +
+            '<p class="pd-info__price" id="pd-price">' + formatPrice(product.price) + '</p>' +
+            '<p class="pd-info__desc">' + escapeHTML(product.description || 'No description available.') + '</p>' +
+            '<div class="pd-info__availability">' + availability + '</div>' +
+            '<div class="pd-buy">' +
+            '<div class="pd-qty">' +
+            '<label class="pd-qty__label" for="pd-qty-input">Quantity</label>' +
+            '<div class="pd-qty__control">' +
+            '<button type="button" class="pd-qty__btn" id="pd-qty-minus" aria-label="Decrease quantity"' + (outOfStock ? ' disabled' : '') + '>&minus;</button>' +
+            '<input type="number" id="pd-qty-input" class="pd-qty__input" value="1" min="1" max="' + maxQty + '"' + (outOfStock ? ' disabled' : '') + ' />' +
+            '<button type="button" class="pd-qty__btn" id="pd-qty-plus" aria-label="Increase quantity"' + (outOfStock ? ' disabled' : '') + '>+</button>' +
+            '</div>' +
+            '</div>' +
+            '<p class="pd-total">Total: <strong id="pd-total">' + formatPrice(product.price) + '</strong></p>' +
+            '</div>' +
+            '<div class="pd-actions">' +
+            '<button type="button" id="pd-add-btn" class="pd-btn pd-btn--primary"' + (outOfStock ? ' disabled' : '') + '>Add to Cart</button>' +
+            '<a class="pd-btn pd-btn--outline" href="' + PRODUCTS_PAGE + '">Continue Shopping</a>' +
+            '</div>' +
+            '<ul class="pd-meta">' +
+            '<li><span>Product ID</span><strong>#' + escapeHTML(product.id) + '</strong></li>' +
+            '<li><span>Category</span><strong>' + escapeHTML(product.category || 'General') + '</strong></li>' +
+            '</ul>' +
+            '</div>';
+
+          document.getElementById('pd-product').innerHTML = html;
+
+          bindGallery(images);
+          bindQuantity(product, maxQty);
+          bindAddToCart(product);
+        }
+
+        /* ---------------------------------------------------------------
+         * EVENTS: gallery
+         * ------------------------------------------------------------- */
+        function bindGallery(images) {
+          var main = document.getElementById('pd-main-img');
+          var thumbs = document.querySelectorAll('.pd-gallery__thumb');
+          main.addEventListener('error', function () {
+            main.src = PLACEHOLDER_IMG;
+          });
+          thumbs.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var i = Number(btn.getAttribute('data-index'));
+              main.src = resolveImg(images[i]);
+              thumbs.forEach(function (t) { t.classList.remove('is-active'); });
+              btn.classList.add('is-active');
+            });
+          });
+        }
+
+        /* ---------------------------------------------------------------
+         * EVENTS: quantity (+ / - / typing) and live total
+         * ------------------------------------------------------------- */
+        function readQty(maxQty) {
+          var input = document.getElementById('pd-qty-input');
+          var q = parseInt(input.value, 10);
+          if (isNaN(q) || q < 1) q = 1;
+          if (q > maxQty) q = maxQty;
+          return q;
+        }
+
+        function bindQuantity(product, maxQty) {
+          var input = document.getElementById('pd-qty-input');
+          var minus = document.getElementById('pd-qty-minus');
+          var plus = document.getElementById('pd-qty-plus');
+          var total = document.getElementById('pd-total');
+
+          function update(q) {
+            input.value = q;
+            total.textContent = formatPrice(Number(product.price) * q);
+            minus.disabled = q <= 1;
+            plus.disabled = q >= maxQty;
+          }
+
+          minus.addEventListener('click', function () { update(readQty(maxQty) - 1 < 1 ? 1 : readQty(maxQty) - 1); });
+          plus.addEventListener('click', function () { update(Math.min(readQty(maxQty) + 1, maxQty)); });
+          input.addEventListener('input', function () {
+            if (input.value === '') return;
+            update(readQty(maxQty));
+          });
+          input.addEventListener('blur', function () { update(readQty(maxQty)); });
+
+          if (!isOutOfStock(product)) update(1);
+        }
+
+        /* ---------------------------------------------------------------
+         * EVENTS: Add to Cart -> uses addToCart(id, qty) from js/cart.js
+         * ------------------------------------------------------------- */
+        function bindAddToCart(product) {
+          var btn = document.getElementById('pd-add-btn');
+          var maxQty = getMaxQty(product);
+          btn.addEventListener('click', function () {
+            var qty = readQty(maxQty);
+            if (typeof addToCart === 'function') {
+              addToCart(product.id, qty);
+              showToast(qty + ' x "' + product.name + '" added to cart');
+            } else {
+              console.warn('[product-details] addToCart(id, qty) not found. Is js/cart.js loaded?');
+              showToast('Cart is not available yet.', true);
+            }
+          });
+        }
+
+        /* ---------------------------------------------------------------
+         * RENDER: related products (same category first, then others)
+         * ------------------------------------------------------------- */
+        function renderRelated(all, current) {
+          var others = all.filter(function (p) { return String(p.id) !== String(current.id); });
+          var same = others.filter(function (p) { return p.category === current.category; });
+          var rest = others.filter(function (p) { return p.category !== current.category; });
+          var related = same.concat(rest).slice(0, RELATED_COUNT);
+          if (!related.length) return;
+
+          var grid = document.getElementById('pd-related-grid');
+          grid.innerHTML = related
+            .map(function (p) {
+              var img = escapeHTML(resolveImg(getImages(p)[0]));
+              var href = 'product-details.html?id=' + encodeURIComponent(p.id);
+              return (
+                '<article class="pd-card">' +
+                '<a class="pd-card__img-link" href="' + href + '">' +
+                '<img class="pd-card__img" src="' + img + '" alt="' + escapeHTML(p.name) + '" loading="lazy" />' +
+                '</a>' +
+                '<div class="pd-card__body">' +
+                '<span class="pd-card__category">' + escapeHTML(p.category || 'General') + '</span>' +
+                '<h3 class="pd-card__name"><a href="' + href + '">' + escapeHTML(p.name) + '</a></h3>' +
+                '<p class="pd-card__price">' + formatPrice(p.price) + '</p>' +
+                '<a class="pd-btn pd-btn--outline pd-btn--small" href="' + href + '">View Details</a>' +
+                '</div>' +
+                '</article>'
+              );
+            })
+            .join('');
+
+          grid.querySelectorAll('.pd-card__img').forEach(function (img) {
+            img.addEventListener('error', function () { img.src = PLACEHOLDER_IMG; });
+          });
+          document.getElementById('pd-related').hidden = false;
+        }
+
+        /* ---------------------------------------------------------------
+         * INIT
+         * ------------------------------------------------------------- */
+        function init() {
+          var all = loadProducts();
+          var id = new URLSearchParams(window.location.search).get('id');
+          var product = all.find(function (p) { return String(p.id) === String(id); });
+
+          if (!product) {
+            renderNotFound();
+            return;
+          }
+          renderProduct(product);
+          renderRelated(all, product);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+      })();
+    </script>
+  </body>
 </html>
