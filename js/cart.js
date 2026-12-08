@@ -3,7 +3,7 @@
 // =========================================
 
 const CART_KEY = "cart";
-const CART_SHIPPING_FEE = 5;
+const CART_SHIPPING_FEE = 60;
 
 // ========== Data helpers ==========
 
@@ -77,11 +77,13 @@ document.addEventListener("DOMContentLoaded", updateCartBadge);
 // ========== Cart page: rendering ==========
 
 function formatPrice(amount) {
-  return "$" + amount.toFixed(2);
+  return Number(amount || 0).toLocaleString("en-US") + " EGP";
 }
 
 function getImageSrc(product) {
-  return "../" + product.image;
+  if (!product || !product.image) return "";
+  if (/^(https?:|data:|\/|\.\.\/)/i.test(product.image)) return product.image;
+  return "../" + product.image.replace(/^\.\//, "");
 }
 
 function renderCart() {

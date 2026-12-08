@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login & Register | E-Commerce</title>
+  <title>Account | Neferu</title>
   <link rel="icon" href="../assets/icons/favicon.ico" />
   <link rel="stylesheet" href="../css/variables.css" />
   <link rel="stylesheet" href="../css/global.css" />
@@ -16,13 +16,70 @@
 />
 </head>
 <body>
-  <!-- Shared Navbar -->
+    <header class="site-header" id="top">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-logo">NEFERU</a>
+
+      <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="../index.html#locations">Locations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-link" aria-label="Shopping cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="auth.html" class="nav-auth-link" id="authNavLink">Sign In</a>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+      </div>
+    </nav>
+  </header>
 
   <main class="auth-main">
     <!-- Login & Register forms go here -->
   </main>
 
-  <!-- Shared Footer -->
+    <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">NEFERU</a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="../index.html#locations">Locations</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="auth.html">Account</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <p class="footer-contact-title">Contact Info</p>
+          <p>+20 100 000 0000</p>
+          <p>support@neferu.com</p>
+          <p>Alexandria, Egypt</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Neferu. All Rights Reserved.</p>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="#top" aria-label="LinkedIn">in</a>
+          <a href="#top" aria-label="Instagram">ig</a>
+          <a href="#top" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="../js/theme.js"></script>
   <script src="../js/cart.js"></script>

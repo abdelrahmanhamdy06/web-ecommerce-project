@@ -10,7 +10,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Playfair+Display+SC:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <title>Home | E-Commerce</title>
+  <title>Home | Neferu</title>
   <link rel="icon" href="assets/icons/favicon.ico" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/global.css" />
@@ -19,12 +19,278 @@
 </head>
 <body>
   <!-- Top sections (Member 1) -->
+  <header class="site-header site-header--hero" id="top">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-logo">NEFERU</a>
 
-  
+      <button
+        type="button"
+        class="nav-menu-btn"
+        id="navMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/products.html">Products</a></li>
+        <li><a href="pages/about.html">About Us</a></li>
+        <li><a href="#locations">Locations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="pages/cart.html" class="nav-cart-link" aria-label="Shopping cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="pages/auth.html" class="nav-auth-link" id="authNavLink">Sign In</a>
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          ☾
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="landing-top">
+    <!-- Hero Section -->
+    <section class="lt-hero" aria-labelledby="hero-heading">
+      <div class="lt-hero-content">
+        <h1 id="hero-heading" class="lt-hero-title">
+          Find Your Signature Style – Timeless Elegance, Anywhere
+        </h1>
+        <p class="lt-hero-subtext">
+          Discover tailored blazers, refined trousers, and handcrafted leather bags designed for
+          effortless sophistication across every season.
+        </p>
+        <div class="lt-hero-actions">
+          <a href="pages/products.html" class="lt-hero-btn">Shop Collection</a>
+          <a href="pages/about.html" class="lt-hero-btn lt-hero-btn--outline">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Intro -->
+    <section class="lt-intro" aria-label="Brand highlights">
+      <div class="container lt-intro-grid">
+        <div class="lt-award-badge">
+          <svg class="lt-award-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"></path>
+          </svg>
+          <div>
+            <span class="lt-award-number">50K+</span>
+            <span class="lt-award-label">Styled Clients</span>
+          </div>
+        </div>
+
+        <h2 class="lt-intro-headline">
+          We Bring Classic Tailoring & Modern Comfort Together
+        </h2>
+
+        <p class="lt-intro-text">
+          Every Neferu piece is crafted for lasting quality, crisp structure, and versatile
+          tones—from structured blazers to everyday tailored trousers and leather bags.
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="lt-featured" aria-label="Featured collection">
+      <div class="container">
+        <div class="lt-featured-grid">
+          <a href="pages/product-details.html?id=5" class="lt-product-card">
+            <img src="assets/images/women/women-blazer-brown.jpg" alt="Women's Brown Blazer" />
+            <div class="lt-product-overlay">
+              <span class="lt-product-cat">Women • Blazers</span>
+              <h3 class="lt-product-title">Women's Brown Blazer</h3>
+              <span class="lt-product-price">1,250 EGP</span>
+            </div>
+          </a>
+
+          <a href="pages/product-details.html?id=15" class="lt-product-card">
+            <img src="assets/images/men/men-blazer-black.jpg" alt="Men's Black Blazer" />
+            <div class="lt-product-overlay">
+              <span class="lt-product-cat">Men • Blazers</span>
+              <h3 class="lt-product-title">Men's Black Blazer</h3>
+              <span class="lt-product-price">1,450 EGP</span>
+            </div>
+          </a>
+
+          <a href="pages/product-details.html?id=9" class="lt-product-card">
+            <img src="assets/images/women/women-bag-brown.jpg" alt="Women's Brown Bag" />
+            <div class="lt-product-overlay">
+              <span class="lt-product-cat">Women • Bags</span>
+              <h3 class="lt-product-title">Women's Brown Bag</h3>
+              <span class="lt-product-price">950 EGP</span>
+            </div>
+          </a>
+
+          <a href="pages/product-details.html?id=18" class="lt-product-card">
+            <img src="assets/images/men/men-blazer-ivory.jpg" alt="Men's Ivory Blazer" />
+            <div class="lt-product-overlay">
+              <span class="lt-product-cat">Men • Blazers</span>
+              <h3 class="lt-product-title">Men's Ivory Blazer</h3>
+              <span class="lt-product-price">1,450 EGP</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="lt-services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="lt-services-header">
+          <span class="lt-eyebrow">Our Craft</span>
+          <h2 id="services-heading" class="lt-heading">Crafted For A Seamless Wardrobe</h2>
+        </div>
+
+        <div class="lt-services-grid">
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">Tailored Silhouettes</h3>
+            <p class="lt-service-desc">Clean cuts designed to hold their shape all day.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">Premium Fabrics</h3>
+            <p class="lt-service-desc">Breathable cotton blends, fine wool, and structured leather.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">48-Hour Delivery</h3>
+            <p class="lt-service-desc">Fast tracked doorstep shipping across Egypt.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">14-Day Easy Returns</h3>
+            <p class="lt-service-desc">Hassle-free size exchanges and straightforward refunds.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">Secure Checkout</h3>
+            <p class="lt-service-desc">Transparent pricing with no hidden checkout fees.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">Quality Inspected</h3>
+            <p class="lt-service-desc">Every garment is checked before leaving our studio.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">Alexandria Boutique</h3>
+            <p class="lt-service-desc">Try pieces in person or pick up online orders locally.</p>
+          </article>
+
+          <article class="lt-service-item">
+            <div class="lt-service-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3 class="lt-service-title">Styling Assistance</h3>
+            <p class="lt-service-desc">Dedicated human replies for sizing and fit guidance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="lt-why" id="why-us" aria-labelledby="why-heading">
+      <div class="container lt-why-grid">
+        <div class="lt-why-media">
+          <img src="assets/images/men/men-blazer-brown.jpg" alt="Neferu Tailored Menswear Blazer" />
+          <span class="lt-why-badge">★ 4.9 / 5 Rated</span>
+        </div>
+
+        <div class="lt-why-content">
+          <span class="lt-eyebrow">Why Choose Neferu</span>
+          <h2 id="why-heading" class="lt-heading">Unmatched Tailoring, Quality, And Care</h2>
+
+          <div class="lt-faq-list">
+            <details class="lt-faq-item">
+              <summary>What sizes are available for blazers and trousers?</summary>
+              <p class="lt-faq-answer">
+                Our men's and women's tailoring lines are available from S to XXL, with exact fit
+                notes listed on every product details page.
+              </p>
+            </details>
+
+            <details class="lt-faq-item">
+              <summary>How long does shipping take inside Egypt?</summary>
+              <p class="lt-faq-answer">
+                Orders in Alexandria and Cairo arrive within 24–48 hours, while other governorates
+                deliver within 2–4 business days.
+              </p>
+            </details>
+
+            <details class="lt-faq-item">
+              <summary>Can I exchange a size if it doesn't fit?</summary>
+              <p class="lt-faq-answer">
+                Yes—any unworn garment with tags attached can be exchanged or returned within 14
+                days of delivery at no extra hassle.
+              </p>
+            </details>
+
+            <details class="lt-faq-item" open>
+              <summary>How can I place an order?</summary>
+              <p class="lt-faq-answer">
+                Browse the Neferu collection, choose your preferred piece and color, add it to your
+                cart, and complete checkout in just a few clicks.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- Bottom sections (Member 2) -->
   
   <main class="landing-bottom">
-    <!-- سكشن آراء العملاء / Testimonials -->
+    <!-- Testimonials -->
     <section class="lb-section lb-testimonials" id="testimonials" aria-labelledby="testimonials-heading">
       <div class="lb-container">
         <div class="lb-section-header">
@@ -57,7 +323,7 @@
               <span class="lb-badge-mark" aria-hidden="true">★</span>
             </div>
             <p class="lb-quote">
-              “Great product quality, fast delivery, and smooth shopping experience from start to finish.”
+              “Great fabric quality, tailored fit, fast delivery, and a smooth fashion shopping experience with Neferu.”
             </p>
           </article>
 
@@ -79,7 +345,7 @@
               <span class="lb-badge-mark" aria-hidden="true">★</span>
             </div>
             <p class="lb-quote">
-              “Attention to detail and reliable customer support made every order effortless.”
+              “Attention to tailoring detail and reliable customer support made every Neferu order effortless.”
             </p>
           </article>
         </div>
@@ -92,13 +358,13 @@
       </div>
     </section>
 
-    <!-- سكشن الفروع أو مناطق الخدمة / Service Areas -->
+    <!-- Service Areas -->
     <section class="lb-section lb-locations" id="locations" aria-labelledby="locations-heading">
       <div class="lb-container">
         <span class="lb-eyebrow">Service Areas</span>
-        <h2 id="locations-heading" class="lb-heading">Explore Our Store Locations</h2>
+        <h2 id="locations-heading" class="lb-heading">Explore Our Boutique Locations</h2>
         <p class="lb-subtext">
-          Browse our flagship stores and local pickup hubs designed for fast and convenient order fulfillment.
+          Browse our Neferu fashion boutiques and local pickup hubs designed for fast and convenient order fulfillment.
         </p>
 
         <div class="lb-showcase-row">
@@ -106,12 +372,12 @@
           <div class="lb-main-showcase">
             <img
               src="assets/images/store-location.jpg"
-              alt="Featured store location"
+              alt="Neferu featured boutique location"
               width="640"
               height="360"
               class="lb-showcase-img"
             />
-            <span class="lb-showcase-caption">Flagship Store</span>
+            <span class="lb-showcase-caption">Neferu Flagship Boutique</span>
           </div>
           <div class="lb-side-thumb lb-side-thumb--right" aria-hidden="true"></div>
         </div>
@@ -123,23 +389,23 @@
       </div>
     </section>
 
-    <!-- بانر الدعوة لاتخاذ إجراء / CTA Banner -->
+    <!-- CTA Banner -->
     <section class="lb-cta-section" aria-label="Call to action">
       <div class="lb-container lb-cta-box">
         <p class="lb-cta-text">
-          Discover curated products tailored to your daily routine and enjoy seamless delivery.
+          Discover curated Neferu fashion pieces tailored to your daily style and enjoy seamless delivery.
         </p>
-        <a href="pages/products.html" class="lb-cta-btn">Explore Products</a>
+        <a href="pages/products.html" class="lb-cta-btn">Explore Collection</a>
       </div>
     </section>
   </main>
 
-  <!-- الفوتر الموحد / Footer -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="index.html" class="footer-logo">LOGO</a>
+          <a href="index.html" class="footer-logo">NEFERU</a>
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -156,13 +422,13 @@
         <div class="footer-contact">
           <p class="footer-contact-title">Contact Info</p>
           <p>+20 100 000 0000</p>
-          <p>support@store-example.com</p>
+          <p>support@neferu.com</p>
           <p>Alexandria, Egypt</p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 E-Commerce Store. All Rights Reserved.</p>
+        <p class="footer-copy">© 2026 Neferu. All Rights Reserved.</p>
         <div class="footer-socials" aria-label="Social links">
           <a href="#top" aria-label="LinkedIn">in</a>
           <a href="#top" aria-label="Instagram">ig</a>
@@ -171,8 +437,6 @@
       </div>
     </div>
   </footer>
-
-   
 
   <script src="js/theme.js"></script>
   <script src="js/cart.js"></script>
