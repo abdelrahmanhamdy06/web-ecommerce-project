@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Product Details</title>
+    <title>Product Details | Neferu</title>
+    <link rel="icon" href="../assets/icons/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- Shared files (owned by Member 1 - DO NOT edit them) -->
     <link rel="stylesheet" href="../css/variables.css" />
@@ -13,23 +17,29 @@
   </head>
 
   <body class="pd-body">
-    <!-- =====================================================================
-         NAVBAR: TEMPORARY PLACEHOLDER.
-         Replace this whole <header> with the "One Agreed Snippet" navbar
-         from Member 1 (Abdelrahman) once he shares it. Nothing else on
-         the page depends on it.
-         ===================================================================== -->
-    <header class="pd-temp-nav">
-      <a class="pd-temp-nav__logo" href="../index.html">ShopName</a>
-      <nav class="pd-temp-nav__links" aria-label="Main navigation">
-        <a href="../index.html">Home</a>
-        <a href="products.html">Products</a>
-        <a href="about.html">About</a>
-        <a href="cart.html">Cart</a>
-        <a href="auth.html">Login</a>
-      </nav>
-    </header>
-    <!-- ================= END NAVBAR PLACEHOLDER ================= -->
+      <header class="site-header" id="top">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-logo">NEFERU</a>
+
+      <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="../index.html#locations">Locations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-link" aria-label="Shopping cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="auth.html" class="nav-auth-link" id="authNavLink">Sign In</a>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+      </div>
+    </nav>
+  </header>
 
     <main class="pd-main">
       <!-- Breadcrumb -->
@@ -50,19 +60,48 @@
     <!-- Toast message -->
     <div id="pd-toast" class="pd-toast" role="status" aria-live="polite"></div>
 
-    <!-- =====================================================================
-         FOOTER: TEMPORARY PLACEHOLDER.
-         Replace with the agreed footer snippet (Member 2 / Hana).
-         ===================================================================== -->
-    <footer class="pd-temp-footer">
-      <p>&copy; 2026 ShopName. All rights reserved.</p>
-    </footer>
-    <!-- ================= END FOOTER PLACEHOLDER ================= -->
+      <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">NEFERU</a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="../index.html#locations">Locations</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="auth.html">Account</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <p class="footer-contact-title">Contact Info</p>
+          <p>+20 100 000 0000</p>
+          <p>support@neferu.com</p>
+          <p>Alexandria, Egypt</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Neferu. All Rights Reserved.</p>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="#top" aria-label="LinkedIn">in</a>
+          <a href="#top" aria-label="Instagram">ig</a>
+          <a href="#top" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
     <!-- Shared scripts (owned by other members) -->
     <script src="../js/theme.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/cart.js"></script>
+    <script src="../js/auth.js"></script>
 
     <!-- My page logic (Member 4) -->
     <script>
@@ -72,7 +111,7 @@
         /* ---------------------------------------------------------------
          * SETTINGS
          * ------------------------------------------------------------- */
-        var CURRENCY = '$'; // change if the team picks another currency
+        var CURRENCY = 'EGP';
         var MAX_QTY_DEFAULT = 10; // used when the product has no "stock"
         var RELATED_COUNT = 4;
         var PRODUCTS_PAGE = 'products.html';
@@ -89,11 +128,7 @@
           if (Array.isArray(window.products)) return window.products;
           console.warn('[product-details] data.js not found - using DEMO data.');
           return [
-            { id: 1, name: 'Demo Product One', price: 49.99, category: 'Electronics', image: '', description: 'Demo description. Real data comes from js/data.js.' },
-            { id: 2, name: 'Demo Product Two', price: 29.5, category: 'Electronics', image: '', description: 'Another demo product.' },
-            { id: 3, name: 'Demo Product Three', price: 19.0, category: 'Fashion', image: '', description: 'Another demo product.' },
-            { id: 4, name: 'Demo Product Four', price: 89.0, category: 'Electronics', image: '', description: 'Another demo product.' },
-            { id: 5, name: 'Demo Product Five', price: 12.0, category: 'Home', image: '', description: 'Another demo product.' }
+            { id: 1, name: "Women's Ivory Pants", gender: 'Women', price: 750, category: 'Pants', color: 'Ivory', image: '../assets/images/women/women-pants-ivory.jpg' }
           ];
         }
 
@@ -120,8 +155,8 @@
 
         function formatPrice(n) {
           var num = Number(n);
-          if (isNaN(num)) return CURRENCY + '0.00';
-          return CURRENCY + num.toFixed(2);
+          if (isNaN(num)) return '0 ' + CURRENCY;
+          return num.toLocaleString('en-US') + ' ' + CURRENCY;
         }
 
         // Image paths in data.js are written relative to the project root
@@ -184,7 +219,7 @@
          * RENDER: not found
          * ------------------------------------------------------------- */
         function renderNotFound() {
-          document.title = 'Product not found';
+          document.title = 'Product Not Found | Neferu';
           renderBreadcrumb(null);
           document.getElementById('pd-product').innerHTML =
             '<div class="pd-empty">' +
@@ -198,7 +233,7 @@
          * RENDER: product details
          * ------------------------------------------------------------- */
         function renderProduct(product) {
-          document.title = product.name + ' | Product Details';
+          document.title = product.name + ' | Neferu';
           renderBreadcrumb(product);
 
           var images = getImages(product);
@@ -240,7 +275,7 @@
             '<h1 class="pd-info__name">' + escapeHTML(product.name) + '</h1>' +
             ratingHTML +
             '<p class="pd-info__price" id="pd-price">' + formatPrice(product.price) + '</p>' +
-            '<p class="pd-info__desc">' + escapeHTML(product.description || 'No description available.') + '</p>' +
+            '<p class="pd-info__desc">' + escapeHTML(product.description || ('Refined ' + (product.gender ? product.gender.toLowerCase() + ' ' : '') + (product.category ? product.category.toLowerCase() : 'garment') + (product.color ? ' in ' + product.color.toLowerCase() : '') + ', crafted by Neferu with tailored structure and lasting everyday comfort.')) + '</p>' +
             '<div class="pd-info__availability">' + availability + '</div>' +
             '<div class="pd-buy">' +
             '<div class="pd-qty">' +
@@ -259,7 +294,9 @@
             '</div>' +
             '<ul class="pd-meta">' +
             '<li><span>Product ID</span><strong>#' + escapeHTML(product.id) + '</strong></li>' +
-            '<li><span>Category</span><strong>' + escapeHTML(product.category || 'General') + '</strong></li>' +
+            '<li><span>Category</span><strong>' + escapeHTML(product.category || 'Fashion') + '</strong></li>' +
+            (product.gender ? '<li><span>Collection</span><strong>' + escapeHTML(product.gender) + '</strong></li>' : '') +
+            (product.color ? '<li><span>Color</span><strong>' + escapeHTML(product.color) + '</strong></li>' : '') +
             '</ul>' +
             '</div>';
 

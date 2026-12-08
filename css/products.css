@@ -227,8 +227,9 @@
 
 .products-controls {
     display: flex !important;
+    flex-wrap: wrap;
     align-items: flex-end;
-    gap: 30px !important;
+    gap: 24px !important;
 }
 
 .products-controls .search-box {

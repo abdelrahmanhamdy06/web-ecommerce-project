@@ -22,8 +22,20 @@
   --footer-bottom-bg: #23262d;
   --footer-bottom-text: #ffffff;
 
-  /* Borders */
+  /* Borders & States */
   --border-color: rgba(29, 29, 29, 0.12);
+  --color-error: #d93025;
+  --error-color: #d93025;
+  --success-color: #1e8e3e;
+
+  /* Compatibility Aliases (landing-bottom.css & product-details.css) */
+  --bg-color: var(--bg-page);
+  --text-color: var(--text-primary);
+  --card-bg: var(--bg-card);
+  --surface-color: #ffffff;
+  --primary-color: #1d1d1d;
+  --primary-hover: #383c45;
+  --primary-text: #ffffff;
 
   /* Typography */
   --font-logo: "Playfair Display SC", serif;
@@ -64,11 +76,23 @@
   --btn-text: #1d1d1d;
 
   /* Footer */
-  --footer-bg: #ffffff;
-  --footer-text: #1d1d1d;
-  --footer-bottom-bg: #23262d;
+  --footer-bg: #1c1f25;
+  --footer-text: #ffffff;
+  --footer-bottom-bg: #16181d;
   --footer-bottom-text: #ffffff;
 
-  /* Borders */
+  /* Borders & States */
   --border-color: rgba(255, 255, 255, 0.15);
+  --color-error: #ff6b6b;
+  --error-color: #ff6b6b;
+  --success-color: #4ade80;
+
+  /* Compatibility Aliases (landing-bottom.css & product-details.css) */
+  --bg-color: var(--bg-page);
+  --text-color: var(--text-primary);
+  --card-bg: var(--bg-card);
+  --surface-color: #2c3039;
+  --primary-color: #ffa600;
+  --primary-hover: #e69500;
+  --primary-text: #1d1d1d;
 }

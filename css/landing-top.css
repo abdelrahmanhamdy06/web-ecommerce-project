@@ -1,0 +1,432 @@
+/* =========================================
+   Landing Page Top Sections (Member 1)
+   Prefix: .lt- (Zero conflict with .lb-)
+   ========================================= */
+
+.lt-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body, "Raleway", sans-serif);
+  font-size: var(--fs-subtitle, 17px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: var(--accent-color, #ffa600);
+  margin-bottom: 10px;
+}
+
+.lt-heading {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: var(--fs-h2, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary, #1d1d1d);
+}
+
+/* 1. Hero Section */
+.lt-hero {
+  position: relative;
+  min-height: 600px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 24px 96px;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(20, 22, 27, 0.72),
+      rgba(20, 22, 27, 0.62) 55%,
+      rgba(20, 22, 27, 0.85)
+    ),
+    url("../assets/images/store-location.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.lt-hero-content {
+  max-width: 1042px;
+  margin: 0 auto;
+}
+
+.lt-hero-title {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: var(--fs-hero, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.lt-hero-subtext {
+  max-width: 640px;
+  margin: 0 auto 30px;
+  font-size: 16px;
+  line-height: 27px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lt-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lt-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-height, 42px);
+  padding: 10px 28px;
+  background-color: #ffffff;
+  color: #1d1d1d;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lt-hero-btn:hover {
+  background-color: var(--accent-color, #ffa600);
+  transform: translateY(-2px);
+}
+
+.lt-hero-btn--outline {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.lt-hero-btn--outline:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* 2. Brand Intro & Heritage Strip */
+.lt-intro {
+  padding: 72px 0 48px;
+}
+
+.lt-intro-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1.6fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.lt-award-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background-color: var(--bg-card, rgba(29, 29, 29, 0.03));
+  border: 1px solid var(--border-color, rgba(29, 29, 29, 0.12));
+  border-radius: var(--radius-md, 10px);
+}
+
+.lt-award-icon {
+  color: var(--accent-color, #ffa600);
+  flex-shrink: 0;
+}
+
+.lt-award-number {
+  display: block;
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary, #1d1d1d);
+}
+
+.lt-award-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted, rgba(29, 29, 29, 0.7));
+}
+
+.lt-intro-headline {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary, #1d1d1d);
+}
+
+.lt-intro-text {
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--text-muted, rgba(29, 29, 29, 0.7));
+}
+
+/* 3. Featured 4-Card Collection Grid */
+.lt-featured {
+  padding: 32px 0 72px;
+}
+
+.lt-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.lt-product-card {
+  position: relative;
+  display: block;
+  height: 360px;
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  background-color: var(--bg-card, rgba(29, 29, 29, 0.03));
+  border: 1px solid var(--border-color, rgba(29, 29, 29, 0.12));
+}
+
+.lt-product-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.45s ease;
+}
+
+.lt-product-card:hover img {
+  transform: scale(1.06);
+}
+
+.lt-product-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 22, 27, 0.88) 0%,
+    rgba(20, 22, 27, 0.25) 50%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #ffffff;
+}
+
+.lt-product-cat {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-color, #ffa600);
+  margin-bottom: 4px;
+}
+
+.lt-product-title {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.lt-product-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 4. Services / Features Grid (8 Items - Matches Figma) */
+.lt-services {
+  padding: 56px 0 80px;
+  border-top: 1px solid var(--border-color, rgba(29, 29, 29, 0.12));
+  border-bottom: 1px solid var(--border-color, rgba(29, 29, 29, 0.12));
+}
+
+.lt-services-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 48px;
+}
+
+.lt-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
+}
+
+.lt-service-item {
+  text-align: center;
+  padding: 22px 16px;
+  border-radius: var(--radius-md, 10px);
+  background-color: var(--bg-card, rgba(29, 29, 29, 0.03));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.lt-service-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, #ffa600);
+}
+
+.lt-service-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-color, #ffa600);
+}
+
+.lt-service-title {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary, #1d1d1d);
+}
+
+.lt-service-desc {
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--text-muted, rgba(29, 29, 29, 0.7));
+}
+
+/* 5. Why Choose Us + Interactive FAQ Accordion */
+.lt-why {
+  padding: 88px 0 72px;
+}
+
+.lt-why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.lt-why-media {
+  position: relative;
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  height: 430px;
+  border: 1px solid var(--border-color, rgba(29, 29, 29, 0.12));
+}
+
+.lt-why-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.lt-why-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background-color: rgba(35, 38, 45, 0.88);
+  color: var(--accent-color, #ffa600);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.lt-why-content .lt-heading {
+  margin-bottom: 24px;
+}
+
+.lt-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lt-faq-item {
+  background-color: var(--bg-surface, rgba(29, 29, 29, 0.1));
+  border: 1px solid var(--border-color, rgba(29, 29, 29, 0.12));
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.lt-faq-item[open] {
+  border-color: var(--accent-color, #ffa600);
+}
+
+.lt-faq-item summary {
+  list-style: none;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary, #1d1d1d);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lt-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lt-faq-item summary::after {
+  content: "⌄";
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent-color, #ffa600);
+  transition: transform 0.2s ease;
+}
+
+.lt-faq-item[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.lt-faq-answer {
+  padding: 0 20px 16px;
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--text-muted, rgba(29, 29, 29, 0.7));
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 1024px) {
+  .lt-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .lt-featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lt-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lt-why-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lt-hero {
+    min-height: 520px;
+    padding: 120px 20px 72px;
+  }
+
+  .lt-hero-title {
+    font-size: 30px;
+  }
+
+  .lt-featured-grid,
+  .lt-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lt-why-media {
+    height: 320px;
+  }
+}
