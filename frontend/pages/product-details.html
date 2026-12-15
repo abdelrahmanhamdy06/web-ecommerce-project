@@ -97,13 +97,12 @@
     </div>
   </footer>
 
-    <!-- Shared scripts (owned by other members) -->
+    <!-- Shared scripts (owned by other members). data.js is NOT used on this page anymore. -->
     <script src="../js/theme.js"></script>
-    <script src="../js/data.js"></script>
     <script src="../js/cart.js"></script>
     <script src="../js/auth.js"></script>
 
-    <!-- My page logic (Member 4) -->
+    <!-- My page logic (Member 4) - loads data from the API -->
     <script>
       (function () {
         'use strict';
@@ -111,25 +110,45 @@
         /* ---------------------------------------------------------------
          * SETTINGS
          * ------------------------------------------------------------- */
+        var API_BASE = 'http://localhost:5000/api'; // same port as backend/server.js
         var CURRENCY = 'EGP';
         var MAX_QTY_DEFAULT = 10; // used when the product has no "stock"
         var RELATED_COUNT = 4;
         var PRODUCTS_PAGE = 'products.html';
 
         /* ---------------------------------------------------------------
-         * DATA: reads the products array from js/data.js (Member 3).
-         * Supports a few common variable names. If data.js is missing,
-         * a small demo list is used so the page can still be tested.
+         * API: GET /api/products/:id  and  GET /api/products
+         * Returns { status, ok, data } so we can react to 400 / 404.
          * ------------------------------------------------------------- */
-        function loadProducts() {
-          if (typeof products !== 'undefined' && Array.isArray(products)) return products;
-          if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) return PRODUCTS;
-          if (typeof productsData !== 'undefined' && Array.isArray(productsData)) return productsData;
-          if (Array.isArray(window.products)) return window.products;
-          console.warn('[product-details] data.js not found - using DEMO data.');
-          return [
-            { id: 1, name: "Women's Ivory Pants", gender: 'Women', price: 750, category: 'Pants', color: 'Ivory', image: '../assets/images/women/women-pants-ivory.jpg' }
-          ];
+        function apiGet(path) {
+          return fetch(API_BASE + path).then(function (res) {
+            return res
+              .json()
+              .catch(function () { return null; })
+              .then(function (body) {
+                return { status: res.status, ok: res.ok, data: body };
+              });
+          });
+        }
+
+        // Accepts either [..] or { products: [..] } / { data: [..] }
+        function toArray(body) {
+          if (Array.isArray(body)) return body;
+          if (body && Array.isArray(body.products)) return body.products;
+          if (body && Array.isArray(body.data)) return body.data;
+          return [];
+        }
+
+        // Accepts either {..} or { product: {..} } / { data: {..} }
+        function toObject(body) {
+          if (body && body.product) return body.product;
+          if (body && body.data && !Array.isArray(body.data)) return body.data;
+          return body;
+        }
+
+        // MongoDB uses _id (fallback to id just in case)
+        function getId(p) {
+          return p._id || p.id;
         }
 
         /* ---------------------------------------------------------------
@@ -159,9 +178,9 @@
           return num.toLocaleString('en-US') + ' ' + CURRENCY;
         }
 
-        // Image paths in data.js are written relative to the project root
-        // (e.g. "assets/images/x.jpg"). This page is inside /pages/, so
-        // we add "../" when needed.
+        // Image paths from the database are written relative to the project
+        // root (e.g. "assets/images/x.jpg") or with "../". This page is
+        // inside /pages/, so we add "../" when needed.
         function resolveImg(src) {
           if (!src) return PLACEHOLDER_IMG;
           if (/^(https?:|data:|\/|\.\.\/)/i.test(src)) return src;
@@ -202,7 +221,7 @@
         /* ---------------------------------------------------------------
          * RENDER: breadcrumb
          * ------------------------------------------------------------- */
-        function renderBreadcrumb(product) {
+        function renderBreadcrumb(product, label) {
           var nav = document.getElementById('pd-breadcrumb');
           var html =
             '<a href="../index.html">Home</a><span aria-hidden="true">/</span>' +
@@ -210,23 +229,39 @@
           if (product) {
             html += '<span class="pd-breadcrumb__current" aria-current="page">' + escapeHTML(product.name) + '</span>';
           } else {
-            html += '<span class="pd-breadcrumb__current" aria-current="page">Not found</span>';
+            html += '<span class="pd-breadcrumb__current" aria-current="page">' + escapeHTML(label || 'Not found') + '</span>';
           }
           nav.innerHTML = html;
         }
 
         /* ---------------------------------------------------------------
-         * RENDER: not found
+         * RENDER: not found / invalid id / server error
          * ------------------------------------------------------------- */
-        function renderNotFound() {
-          document.title = 'Product Not Found | Neferu';
-          renderBreadcrumb(null);
+        function renderMessage(pageTitle, heading, text, crumb) {
+          document.title = pageTitle + ' | Neferu';
+          renderBreadcrumb(null, crumb);
+          document.getElementById('pd-related').hidden = true;
           document.getElementById('pd-product').innerHTML =
             '<div class="pd-empty">' +
-            '<h1 class="pd-empty__title">Product not found</h1>' +
-            '<p class="pd-empty__text">Sorry, we could not find the product you are looking for.</p>' +
+            '<h1 class="pd-empty__title">' + escapeHTML(heading) + '</h1>' +
+            '<p class="pd-empty__text">' + escapeHTML(text) + '</p>' +
             '<a class="pd-btn pd-btn--primary" href="' + PRODUCTS_PAGE + '">Browse all products</a>' +
             '</div>';
+        }
+
+        function renderNotFound() {
+          renderMessage('Product Not Found', 'Product not found',
+            'Sorry, we could not find the product you are looking for.', 'Not found');
+        }
+
+        function renderInvalid() {
+          renderMessage('Invalid Product Link', 'Invalid product link',
+            'This product link is not valid. Please choose a product from the list.', 'Invalid link');
+        }
+
+        function renderServerError() {
+          renderMessage('Something Went Wrong', 'Something went wrong',
+            'We could not load this product. Please make sure the server is running and try again.', 'Error');
         }
 
         /* ---------------------------------------------------------------
@@ -239,6 +274,7 @@
           var images = getImages(product);
           var outOfStock = isOutOfStock(product);
           var maxQty = getMaxQty(product);
+          var shortId = String(getId(product)).slice(-6);
 
           var thumbs = '';
           if (images.length > 1) {
@@ -293,7 +329,7 @@
             '<a class="pd-btn pd-btn--outline" href="' + PRODUCTS_PAGE + '">Continue Shopping</a>' +
             '</div>' +
             '<ul class="pd-meta">' +
-            '<li><span>Product ID</span><strong>#' + escapeHTML(product.id) + '</strong></li>' +
+            '<li><span>Product ID</span><strong>#' + escapeHTML(shortId) + '</strong></li>' +
             '<li><span>Category</span><strong>' + escapeHTML(product.category || 'Fashion') + '</strong></li>' +
             (product.gender ? '<li><span>Collection</span><strong>' + escapeHTML(product.gender) + '</strong></li>' : '') +
             (product.color ? '<li><span>Color</span><strong>' + escapeHTML(product.color) + '</strong></li>' : '') +
@@ -363,6 +399,7 @@
 
         /* ---------------------------------------------------------------
          * EVENTS: Add to Cart -> uses addToCart(id, qty) from js/cart.js
+         * The id is now the MongoDB _id.
          * ------------------------------------------------------------- */
         function bindAddToCart(product) {
           var btn = document.getElementById('pd-add-btn');
@@ -370,7 +407,7 @@
           btn.addEventListener('click', function () {
             var qty = readQty(maxQty);
             if (typeof addToCart === 'function') {
-              addToCart(product.id, qty);
+              addToCart(getId(product), qty);
               showToast(qty + ' x "' + product.name + '" added to cart');
             } else {
               console.warn('[product-details] addToCart(id, qty) not found. Is js/cart.js loaded?');
@@ -383,7 +420,8 @@
          * RENDER: related products (same category first, then others)
          * ------------------------------------------------------------- */
         function renderRelated(all, current) {
-          var others = all.filter(function (p) { return String(p.id) !== String(current.id); });
+          var currentId = String(getId(current));
+          var others = all.filter(function (p) { return String(getId(p)) !== currentId; });
           var same = others.filter(function (p) { return p.category === current.category; });
           var rest = others.filter(function (p) { return p.category !== current.category; });
           var related = same.concat(rest).slice(0, RELATED_COUNT);
@@ -393,7 +431,7 @@
           grid.innerHTML = related
             .map(function (p) {
               var img = escapeHTML(resolveImg(getImages(p)[0]));
-              var href = 'product-details.html?id=' + encodeURIComponent(p.id);
+              var href = 'product-details.html?id=' + encodeURIComponent(getId(p));
               return (
                 '<article class="pd-card">' +
                 '<a class="pd-card__img-link" href="' + href + '">' +
@@ -417,19 +455,40 @@
         }
 
         /* ---------------------------------------------------------------
-         * INIT
+         * INIT: fetch the product, then the related products
          * ------------------------------------------------------------- */
         function init() {
-          var all = loadProducts();
           var id = new URLSearchParams(window.location.search).get('id');
-          var product = all.find(function (p) { return String(p.id) === String(id); });
 
-          if (!product) {
-            renderNotFound();
+          if (!id) {
+            renderInvalid();
             return;
           }
-          renderProduct(product);
-          renderRelated(all, product);
+
+          apiGet('/products/' + encodeURIComponent(id))
+            .then(function (res) {
+              if (res.status === 400) return renderInvalid();
+              if (res.status === 404) return renderNotFound();
+              if (!res.ok) return renderServerError();
+
+              var product = toObject(res.data);
+              if (!product || !product.name) return renderNotFound();
+
+              renderProduct(product);
+
+              // Related products (a failure here must not break the page)
+              apiGet('/products')
+                .then(function (r) {
+                  if (r.ok) renderRelated(toArray(r.data), product);
+                })
+                .catch(function (err) {
+                  console.warn('[product-details] could not load related products', err);
+                });
+            })
+            .catch(function (err) {
+              console.error('[product-details] API error', err);
+              renderServerError();
+            });
         }
 
         document.addEventListener('DOMContentLoaded', init);
