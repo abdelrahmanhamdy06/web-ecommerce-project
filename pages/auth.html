@@ -1,88 +1,180 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account | Neferu</title>
-  <link rel="icon" href="../assets/icons/favicon.ico" />
+  <title>Login & Register | Neferu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700&family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="../css/variables.css" />
   <link rel="stylesheet" href="../css/global.css" />
   <link rel="stylesheet" href="../css/auth.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-/>
-</head>
-<body>
-    <header class="site-header" id="top">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="../index.html" class="nav-logo">NEFERU</a>
 
-      <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+  <!-- Theme must load early so the page never flashes the wrong mode -->
+  <script src="../js/theme.js"></script>
+</head>
+
+<body class="auth-page">
+
+  <!-- ===== Navbar (shared snippet) ===== -->
+  <header class="site-header">
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-logo">Neferu</a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="../index.html">Home</a></li>
         <li><a href="products.html">Products</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="../index.html#locations">Locations</a></li>
+        <li><a href="about.html">About</a></li>
+        <!-- auth.js fills this slot: Login link, or username + Logout -->
+        <li id="authNavLink"></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="cart.html" class="nav-cart-link" aria-label="Shopping cart">
-          <span>Cart</span>
-          <span class="cart-badge" id="cart-count">0</span>
+        <a href="cart.html" class="nav-cart-link">
+          Cart <span class="cart-badge" id="cart-count">0</span>
         </a>
-        <a href="auth.html" class="nav-auth-link" id="authNavLink">Sign In</a>
-        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to dark mode">&#9790;</button>
+        <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">&#9776;</button>
       </div>
     </nav>
   </header>
 
+  <!-- ===== Main ===== -->
   <main class="auth-main">
-    <!-- Login & Register forms go here -->
-  </main>
+    <section class="auth-card" aria-labelledby="authTitle">
 
-    <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="../index.html" class="footer-logo">NEFERU</a>
-        </div>
+      <h1 class="auth-title" id="authTitle">Welcome back</h1>
+      <p class="auth-subtitle" id="authSubtitle">Sign in to continue shopping with Neferu.</p>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="../index.html#locations">Locations</a></li>
-            <li><a href="cart.html">Cart</a></li>
-            <li><a href="auth.html">Account</a></li>
-          </ul>
-        </nav>
-
-        <div class="footer-contact">
-          <p class="footer-contact-title">Contact Info</p>
-          <p>+20 100 000 0000</p>
-          <p>support@neferu.com</p>
-          <p>Alexandria, Egypt</p>
-        </div>
+      <!-- Shown instead of the forms when someone is already signed in -->
+      <div class="auth-session" id="authSession" hidden>
+        <p class="auth-session-name" id="authSessionName"></p>
+        <p class="auth-session-email" id="authSessionEmail"></p>
+        <button type="button" class="auth-submit" data-logout>Logout</button>
+        <a href="../index.html" class="auth-submit auth-submit--outline">Continue shopping</a>
       </div>
 
-      <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Neferu. All Rights Reserved.</p>
-        <div class="footer-socials" aria-label="Social links">
-          <a href="#top" aria-label="LinkedIn">in</a>
-          <a href="#top" aria-label="Instagram">ig</a>
-          <a href="#top" aria-label="Facebook">f</a>
+      <div id="authForms">
+        <div class="auth-tabs" role="tablist" aria-label="Account actions">
+          <button type="button" class="auth-tab is-active" role="tab" id="tabLogin"
+                  aria-selected="true" aria-controls="loginForm" data-mode="login">Login</button>
+          <button type="button" class="auth-tab" role="tab" id="tabRegister"
+                  aria-selected="false" aria-controls="registerForm" data-mode="register">Register</button>
         </div>
+
+        <!-- ===== Login ===== -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email"
+                   autocomplete="email" placeholder="you@example.com" />
+            <p class="auth-error" id="loginEmailError" aria-live="polite"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="auth-password">
+              <input type="password" id="loginPassword" name="password"
+                     autocomplete="current-password" placeholder="Your password" />
+              <button type="button" class="auth-toggle-pass" data-target="loginPassword"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="auth-error" id="loginPasswordError" aria-live="polite"></p>
+          </div>
+
+          <p class="auth-form-error" role="alert"></p>
+
+          <button type="submit" class="auth-submit">Login</button>
+
+          <p class="auth-switch">
+            New to Neferu?
+            <button type="button" class="auth-link" data-mode="register">Create an account</button>
+          </p>
+        </form>
+
+        <!-- ===== Register ===== -->
+        <form id="registerForm" class="auth-form" novalidate hidden>
+          <div class="auth-field">
+            <label for="registerName">Full name</label>
+            <input type="text" id="registerName" name="name"
+                   autocomplete="name" placeholder="e.g. Nour Hassan" />
+            <p class="auth-error" id="registerNameError" aria-live="polite"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" name="email"
+                   autocomplete="email" placeholder="you@example.com" />
+            <p class="auth-error" id="registerEmailError" aria-live="polite"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="registerPassword">Password</label>
+            <div class="auth-password">
+              <input type="password" id="registerPassword" name="password"
+                     autocomplete="new-password" placeholder="Create a password" />
+              <button type="button" class="auth-toggle-pass" data-target="registerPassword"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+
+            <div class="auth-strength" id="registerStrength" data-level="">
+              <span class="auth-strength-track">
+                <span class="auth-strength-fill" id="registerStrengthFill"></span>
+              </span>
+              <span class="auth-strength-label" id="registerStrengthLabel"></span>
+            </div>
+
+            <p class="auth-hint">At least 8 characters, with an uppercase letter, a lowercase letter and a number.</p>
+            <p class="auth-error" id="registerPasswordError" aria-live="polite"></p>
+          </div>
+
+          <div class="auth-field">
+            <label for="registerConfirm">Confirm password</label>
+            <div class="auth-password">
+              <input type="password" id="registerConfirm" name="confirm"
+                     autocomplete="new-password" placeholder="Repeat your password" />
+              <button type="button" class="auth-toggle-pass" data-target="registerConfirm"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="auth-error" id="registerConfirmError" aria-live="polite"></p>
+          </div>
+
+          <p class="auth-form-error" role="alert"></p>
+
+          <button type="submit" class="auth-submit">Create account</button>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" class="auth-link" data-mode="login">Login</button>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (shared snippet) ===== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="../index.html" class="footer-logo">Neferu</a>
+        <ul class="footer-links">
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="auth.html">Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Neferu. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
-  <script src="../js/theme.js"></script>
-  <script src="../js/cart.js"></script>
-  <script src="../js/auth.js"></script>
+  <!-- cart.js keeps the navbar cart badge correct on this page too -->
+  <script src="../js/cart.js" defer></script>
+  <script src="../js/auth.js" defer></script>
 </body>
 </html>
