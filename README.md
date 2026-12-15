@@ -1,43 +1,55 @@
-# Neferu — Classic Fashion E-Commerce Web Application (Phase 1)
+# Neferu — Classic Fashion E-Commerce Web Application
 
-University project for **Web Programming (Fall 2026)** — Faculty of Computers and Data Science, Alexandria University.
+Full-stack e-commerce web application built for **Web Programming (Fall 2026)** — Faculty of Computers and Data Science, Alexandria University.
 
-## Tech Stack & Core Rules
-- **Allowed:** Pure `HTML5`, `CSS3`, and Vanilla `JavaScript` only.
-- **Not Allowed:** Bootstrap, Tailwind, frameworks, or page builders.
-- **Landing Page (`index.html`):** Matches the Figma reference design in both **Light & Dark Mode** (`data-theme="light"` / `data-theme="dark"`), adapted for **Neferu** classic menswear, womenswear, and leather bags.
-- **Other Pages:** Built using the shared `css/variables.css` palette, unified Navbar/Footer, and full Light & Dark Mode support.
+Neferu is a classic fashion store offering tailored menswear, womenswear, and handcrafted leather bags. The application connects a responsive Light/Dark mode front-end to a RESTful Node.js/Express back-end backed by MongoDB for persistent product catalog management and customer order processing.
 
-## Figma Reference Specs
-- **Frame Size (Width × Height):** `1280px × 4888px`
-- **Main Container Width:** `1120px` (Side padding: `80px` | Navbar side padding: `59px`)
-- **Footer Size:** `1280px × 276px`
-- **Fonts:** Logo: `Playfair Display SC` (`40px`) | Headings: `Playfair Display` (`42px` Hero, `26px` H2) | Body: `Raleway` (`16px`, `line-height: 27px`)
-- **Colors (Light):** BG `#F7F7F7` | Text `#1D1D1D` | Card `rgba(29,29,29,0.03)` | Button `#1D1D1D`
-- **Colors (Dark):** BG `#23262D` | Text `#FFFFFF` | Card `rgba(255,255,255,0.24)` | Button `#FFFFFF`
-- **Accent Color:** `#FFA600`
-- **Components:** Banner/Card Radius `10px` | Button Height `42px` (`padding: 8px 16px`)
+---
 
-## Team Roles, Branches & Assigned Files
+## Team Members
 
-| # | Member | Role | Branch | Assigned Files |
-|---|--------|------|--------|----------------|
-| 1 | Abdelrahman | Team Leader & Landing Top | `landing-top` | `css/variables.css`, `css/global.css`, `css/landing-top.css`, `js/theme.js`, `index.html` (Top), `README.md` |
-| 2 | Hana | Landing Page (Bottom) & Footer | `landing-bottom` | `index.html` (Bottom), `css/landing-bottom.css` |
-| 3 | Malak | Products, Data & Product Images | `products-page` | `js/data.js`, `js/products.js`, `pages/products.html`, `css/products.css`, `assets/images/men/`, `assets/images/women/` |
-| 4 | Mostafa | Product Details Page | `product-details` | `pages/product-details.html`, `css/product-details.css` |
-| 5 | Omar | Cart, Checkout & Navbar Badge | `cart-page` | `pages/cart.html`, `js/cart.js`, `css/cart.css` |
-| 6 | Bassem | Auth & Navbar Login State | `auth-page` | `pages/auth.html`, `js/auth.js`, `css/auth.css` |
-| 7 | Yousef | About, Landing Assets & QA | `about-and-assets` | `pages/about.html`, `css/about.css`, `assets/images/client-*.jpg`, `assets/images/store-location.jpg`, `assets/icons/` |
+| # | Full Name | Student ID | Main Contribution |
+|---|-----------|------------|-------------------|
+| 1 | Abdelrahman Hamdy Ibrahim Sakr | `2403244068` | Project architecture (`frontend/` & `backend/`), Express server setup (`server.js`), Landing Page (`index.html`) API integration, branch merging & deployment |
+| 2 | Hana Ahmed Helmy Lotfy Elgaml | `2403248169` | Product Management CRUD page (`manage.html`, `manage.css`, `manage.js`) for adding, editing, and deleting products via API |
+| 3 | Malak Hatem Hassan Hussein Mostafa | `2403243572` | Mongoose `Product` model, database seeding (`seed.js`, `data.js`), Products API routes (`/api/products`), and `products.html` API integration |
+| 4 | Mostafa Khamis Elsayed Mohammed | `2403242142` | Product Details page (`product-details.html`) dynamic API fetching by MongoDB `_id` and related products integration |
+| 5 | Bassem Hussien Ibrahim | `2406248632` | Authentication page (`auth.html`, `auth.js`, `auth.css`) and persistent order history section via `GET /api/orders` |
+| 6 | Omar Mohamed Ramadan Ibrahim | `2406247097` | Mongoose `Order` model, Orders API routes (`/api/orders`), and Shopping Cart / Checkout (`cart.html`, `cart.js`) order submission |
+| 7 | Youssef Ahmed Elsayed Haggag | `2406244180` | About page (`about.html`) live product count integration (`GET /api/products`), project documentation (`README.md`), and UI screenshots (Light & Dark modes) |
 
-## Project Rules (Zero-Conflict Guidelines)
-1. **Stay in Your Files:** Never edit another member's files directly without coordination.
-2. **Class Naming Prefix:** Prefix your CSS classes with your page name (e.g., `.lt-`, `.lb-`, `.pd-`, `.cart-`, `.auth-`, `.about-`).
-3. **Shared Files (`variables.css`, `global.css`, `theme.js`):** Owned by Member 1.
-4. **Navbar & Footer:** Unified Neferu snippet used across all 6 pages (`id="cart-count"`, `id="authNavLink"`, `id="themeToggle"`).
+---
 
-## GitHub Desktop Workflow
-1. **Before Coding:** Open GitHub Desktop -> Select your assigned branch (never `main`) -> Click **Fetch origin** -> Click **Pull origin** if available *(all branches auto-sync from `main` via `.github/workflows/sync-branches.yml`)* -> Click **Open in Visual Studio Code**.
-2. **Save & Push:** Save files in VS Code (`Ctrl + S`) -> Write a clear commit message in **Summary** -> Click **Commit** -> Click **Push origin**.
-3. **Submit for Review:** Click **Create Pull Request** (or open GitHub.com -> **Compare & pull request** -> **Create pull request**). Wait for Code Owner review & merge (`main` is protected).
-4. **Fallback Rule:** If you see a **Merge Conflict** or Git error, stop immediately and contact the Team Leader.
+## Tech Stack
+
+- **Front-End:** HTML5, CSS3 (Custom Properties / Light & Dark Themes), Vanilla JavaScript (`fetch` API)
+- **Back-End:** Node.js, Express.js, CORS, dotenv
+- **Database:** MongoDB with Mongoose ODM
+
+---
+
+## Project Structure
+
+```text
+web-ecommerce-project/
+├── backend/
+│   ├── models/
+│   │   ├── Product.js
+│   │   └── Order.js
+│   ├── routes/
+│   │   ├── products.js
+│   │   └── orders.js
+│   ├── data.js
+│   ├── seed.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+├── frontend/
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── pages/
+│   └── index.html
+├── screenshots/
+├── .gitignore
+└── README.md
