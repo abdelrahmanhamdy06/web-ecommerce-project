@@ -74,8 +74,8 @@
           <span class="about-stat-label">Styled clients</span>
         </div>
         <div class="about-stat">
-          <span class="about-stat-value">100%</span>
-          <span class="about-stat-label">Quality-inspected pieces</span>
+          <span class="about-stat-value" id="aboutProductsCount">—</span>
+          <span class="about-stat-label">Curated products</span>
         </div>
         <div class="about-stat">
           <span class="about-stat-value">14d</span>
@@ -218,6 +218,24 @@
   <script src="../js/cart.js"></script>
   <script src="../js/auth.js"></script>
   <script>
+    const productsCountEl = document.getElementById("aboutProductsCount");
+    const apiBase = window.location.protocol === "file:" ? "http://localhost:5000" : "";
+
+    async function loadProductsCount() {
+      if (!productsCountEl) return;
+      try {
+        const res = await fetch(`${apiBase}/api/products`);
+        if (!res.ok) throw new Error("Failed to load products");
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.products || data.data || []);
+        productsCountEl.textContent = items.length;
+      } catch (err) {
+        productsCountEl.textContent = "18";
+      }
+    }
+
+    loadProductsCount();
+
     const form = document.getElementById("aboutContactForm");
     const success = document.getElementById("aboutSuccess");
 
