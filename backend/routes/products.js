@@ -56,10 +56,15 @@ function validateProduct(data) {
   return null;
 }
 
-// GET /api/products - Get all products
+// GET /api/products - Get all products (supports ?category=, ?gender=, ?color=)
 router.get("/", async (req, res) => {
   try {
-    const products = await Product.find().sort({ _id: 1 });
+    const filter = {};
+    if (req.query.category) filter.category = req.query.category;
+    if (req.query.gender) filter.gender = req.query.gender;
+    if (req.query.color) filter.color = req.query.color;
+
+    const products = await Product.find(filter).sort({ _id: 1 });
     res.json(products);
   } catch (err) {
     console.error("Error loading products:", err);
