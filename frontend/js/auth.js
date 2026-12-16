@@ -147,8 +147,20 @@
 
   // ========== Navbar login state (every page) ==========
 
-  function renderNavAuth() {
+  // Some Phase 1 pages still have <a id="authNavLink">. Swap it for a container
+  // so the navbar can hold a Login link, or a name and a Logout button.
+  function getNavSlot() {
     const slot = document.getElementById("authNavLink");
+    if (!slot || slot.tagName !== "A") return slot;
+
+    const container = document.createElement("div");
+    container.id = "authNavLink";
+    slot.replaceWith(container);
+    return container;
+  }
+
+  function renderNavAuth() {
+    const slot = getNavSlot();
     if (!slot) return;
 
     const session = getSession();
@@ -308,8 +320,11 @@
     const session = getSession();
     document.getElementById("authForms").hidden = Boolean(session);
     document.getElementById("authSession").hidden = !session;
+    // The signed-in view shows a list of orders, so it needs more room than the forms
+    document.querySelector(".auth-card").classList.toggle("is-wide", Boolean(session));
 
     if (!session) {
+      document.getElementById("authOrders").hidden = true;
       setMode(currentMode);
       return;
     }
@@ -318,6 +333,121 @@
     document.getElementById("authSubtitle").textContent = "You are signed in.";
     document.getElementById("authSessionName").textContent = session.name || "";
     document.getElementById("authSessionEmail").textContent = session.email;
+
+    loadRecentOrders(session);
+  }
+
+  // ========== Auth page: Recent Orders (signed-in view) ==========
+
+  const ORDERS_API = "/api/orders";
+  const RECENT_ORDERS_LIMIT = 5;
+  const PAYMENT_LABELS = { cod: "Cash on delivery", card: "Card payment" };
+  let ordersRequestId = 0;
+
+  function createEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // Names match loosely: extra spaces or letter case do not matter
+  function normalizeName(name) {
+    return String(name || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function formatPrice(amount) {
+    return Number(amount || 0).toLocaleString("en-US") + " EGP";
+  }
+
+  function formatDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function setOrdersStatus(message) {
+    const status = document.getElementById("authOrdersStatus");
+    status.textContent = message;
+    status.hidden = !message;
+  }
+
+  function buildOrderCard(order) {
+    const card = createEl("li", "auth-order");
+
+    const head = createEl("div", "auth-order-head");
+    head.append(
+      createEl("span", "auth-order-number", order.orderNumber),
+      createEl("span", "auth-order-date", formatDate(order.createdAt))
+    );
+
+    const items = createEl("ul", "auth-order-items");
+    (order.items || []).forEach((item) => {
+      const line = createEl("li");
+      line.append(
+        createEl("span", "", item.name + " × " + item.quantity),
+        createEl("span", "auth-order-item-price", formatPrice(item.price * item.quantity))
+      );
+      items.appendChild(line);
+    });
+
+    const foot = createEl("div", "auth-order-foot");
+    foot.append(
+      createEl("span", "", PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod),
+      createEl("strong", "", "Total " + formatPrice(order.total))
+    );
+
+    card.append(head, items, createEl("p", "auth-order-address", order.address), foot);
+    return card;
+  }
+
+  // Orders that carry customerEmail (once the backend saves it) match by email, which is exact.
+  // Older orders have only customerName, so they fall back to the name.
+  function belongsToAccount(order, session) {
+    if (order.customerEmail) {
+      return normalizeEmail(order.customerEmail) === normalizeEmail(session.email);
+    }
+    return normalizeName(order.customerName) === normalizeName(session.name);
+  }
+
+  // Loads every order from the API, then keeps the ones that belong to this account
+  async function loadRecentOrders(session) {
+    const requestId = ++ordersRequestId;
+    const section = document.getElementById("authOrders");
+    const list = document.getElementById("authOrdersList");
+
+    section.hidden = false;
+    list.hidden = true;
+    list.textContent = "";
+    setOrdersStatus("Loading your orders...");
+
+    try {
+      // "no-store" makes sure we read the server's data, not a cached copy
+      const res = await fetch(ORDERS_API, { cache: "no-store" });
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      if (requestId !== ordersRequestId) return; // a newer request has started
+
+      const orders = Array.isArray(data) ? data : data.orders || [];
+      const mine = orders
+        .filter((order) => belongsToAccount(order, session))
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      if (mine.length === 0) {
+        setOrdersStatus("No orders yet. Orders placed under your account name at checkout will appear here.");
+        return;
+      }
+
+      const recent = mine.slice(0, RECENT_ORDERS_LIMIT);
+      setOrdersStatus(
+        mine.length > recent.length ? `Showing your latest ${recent.length} of ${mine.length} orders.` : ""
+      );
+      recent.forEach((order) => list.appendChild(buildOrderCard(order)));
+      list.hidden = false;
+    } catch (err) {
+      if (requestId !== ordersRequestId) return;
+      setOrdersStatus("Could not load your orders. Make sure the server is running.");
+    }
   }
 
   // ========== Auth page: Login ==========
@@ -457,6 +587,11 @@
 
     document.getElementById("loginForm").addEventListener("submit", handleLogin);
     document.getElementById("registerForm").addEventListener("submit", handleRegister);
+
+    document.getElementById("authOrdersRefresh").addEventListener("click", () => {
+      const session = getSession();
+      if (session) loadRecentOrders(session);
+    });
 
     refreshAuthPage();
   }
