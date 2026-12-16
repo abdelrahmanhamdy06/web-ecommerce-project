@@ -335,6 +335,133 @@
   word-break: break-word;
 }
 
+/* ---------- Recent Orders (signed-in view) ---------- */
+
+.auth-card.is-wide {
+  max-width: 720px;
+}
+
+.auth-orders {
+  margin: 8px 0 4px;
+  text-align: left;
+}
+
+.auth-orders-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.auth-orders-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.auth-orders-refresh {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-orders-refresh:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.auth-orders-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-order {
+  padding: 16px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.auth-order-head,
+.auth-order-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.auth-order-number {
+  font-size: 14px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.auth-order-date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.auth-order-item-price {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.auth-order-address {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-order-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 14px;
+}
+
+.auth-order-foot strong {
+  white-space: nowrap;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 480px) {

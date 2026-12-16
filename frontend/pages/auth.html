@@ -53,6 +53,17 @@
       <div class="auth-session" id="authSession" hidden>
         <p class="auth-session-name" id="authSessionName"></p>
         <p class="auth-session-email" id="authSessionEmail"></p>
+
+        <!-- Orders saved through POST /api/orders, filtered to this account's name -->
+        <section class="auth-orders" id="authOrders" aria-labelledby="authOrdersTitle" hidden>
+          <div class="auth-orders-head">
+            <h2 class="auth-orders-title" id="authOrdersTitle">Recent Orders</h2>
+            <button type="button" class="auth-orders-refresh" id="authOrdersRefresh">Refresh</button>
+          </div>
+          <p class="auth-orders-status" id="authOrdersStatus" role="status"></p>
+          <ul class="auth-orders-list" id="authOrdersList" hidden></ul>
+        </section>
+
         <button type="button" class="auth-submit" data-logout>Logout</button>
         <a href="../index.html" class="auth-submit auth-submit--outline">Continue shopping</a>
       </div>
