@@ -37,6 +37,7 @@
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="pages/products.html">Products</a></li>
         <li><a href="pages/about.html">About Us</a></li>
+        <li><a href="pages/manage.html">Manage</a></li>
         <li><a href="#locations">Locations</a></li>
       </ul>
 
@@ -107,43 +108,7 @@
 
     <!-- Featured Collection -->
     <section class="lt-featured" aria-label="Featured collection">
-      <div class="container">
-        <div class="lt-featured-grid">
-          <a href="pages/product-details.html?id=5" class="lt-product-card">
-            <img src="assets/images/women/women-blazer-brown.jpg" alt="Women's Brown Blazer" />
-            <div class="lt-product-overlay">
-              <span class="lt-product-cat">Women • Blazers</span>
-              <h3 class="lt-product-title">Women's Brown Blazer</h3>
-              <span class="lt-product-price">1,250 EGP</span>
-            </div>
-          </a>
-
-          <a href="pages/product-details.html?id=15" class="lt-product-card">
-            <img src="assets/images/men/men-blazer-black.jpg" alt="Men's Black Blazer" />
-            <div class="lt-product-overlay">
-              <span class="lt-product-cat">Men • Blazers</span>
-              <h3 class="lt-product-title">Men's Black Blazer</h3>
-              <span class="lt-product-price">1,450 EGP</span>
-            </div>
-          </a>
-
-          <a href="pages/product-details.html?id=9" class="lt-product-card">
-            <img src="assets/images/women/women-bag-brown.jpg" alt="Women's Brown Bag" />
-            <div class="lt-product-overlay">
-              <span class="lt-product-cat">Women • Bags</span>
-              <h3 class="lt-product-title">Women's Brown Bag</h3>
-              <span class="lt-product-price">950 EGP</span>
-            </div>
-          </a>
-
-          <a href="pages/product-details.html?id=18" class="lt-product-card">
-            <img src="assets/images/men/men-blazer-ivory.jpg" alt="Men's Ivory Blazer" />
-            <div class="lt-product-overlay">
-              <span class="lt-product-cat">Men • Blazers</span>
-              <h3 class="lt-product-title">Men's Ivory Blazer</h3>
-              <span class="lt-product-price">1,450 EGP</span>
-            </div>
-          </a>
+      <div class="lt-featured-grid" id="featuredGrid"></div>
         </div>
       </div>
     </section>
@@ -444,5 +409,53 @@
   <script src="js/theme.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/auth.js"></script>
+  <script>
+  (function () {
+    const grid = document.getElementById("featuredGrid");
+    if (!grid) return;
+
+    const apiBase = window.location.protocol === "file:" ? "http://localhost:5000" : "";
+
+    function resolveHomeImg(src) {
+      if (!src) return "assets/images/store-location.jpg";
+      if (/^(https?:|data:|\/)/i.test(src)) return src;
+      return src.replace(/^\.\.\//, "").replace(/^\.\//, "");
+    }
+
+    async function loadFeaturedProducts() {
+      try {
+        const res = await fetch(`${apiBase}/api/products`);
+        if (!res.ok) throw new Error("Failed to load products");
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.products || data.data || []);
+        const featured = items.slice(0, 4);
+
+        if (!featured.length) {
+          grid.innerHTML = "<p>No featured pieces available yet.</p>";
+          return;
+        }
+
+        grid.innerHTML = featured
+          .map(
+            (p) => `
+            <a href="pages/product-details.html?id=${p._id || p.id}" class="lt-product-card">
+              <img src="${resolveHomeImg(p.image)}" alt="${p.name}" />
+              <div class="lt-product-overlay">
+                <span class="lt-product-cat">${p.gender || "Collection"} • ${p.category || "Fashion"}</span>
+                <h3 class="lt-product-title">${p.name}</h3>
+                <span class="lt-product-price">${Number(p.price || 0).toLocaleString("en-US")} EGP</span>
+              </div>
+            </a>`
+          )
+          .join("");
+      } catch (err) {
+        console.error(err);
+        grid.innerHTML = "<p>Unable to load featured collection right now.</p>";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadFeaturedProducts);
+  })();
+</script>
 </body>
 </html>

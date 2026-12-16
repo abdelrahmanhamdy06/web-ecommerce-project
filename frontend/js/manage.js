@@ -125,9 +125,7 @@ function renderProducts(products) {
           </td>
 
           <td>${safeCategory}</td>
-
-          <td>${priceNumber} EGP</td>
-
+          <td>${Number(item.price || 0).toLocaleString("en-US")} EGP</td>
           <td>
             <div class="manage-actions-cell">
 
@@ -260,9 +258,7 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      throw new Error(
-        data.error || data.message || `Request failed (HTTP ${response.status})`
-      );
+      throw new Error(data.error || data.message || `Request failed (HTTP ${response.status})`);
     }
 
     resetForm();
@@ -333,9 +329,7 @@ tbody.addEventListener("click", async (event) => {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(
-          data.error || data.message || `Delete failed (HTTP ${response.status})`
-        );
+        throw new Error(data.error || data.message || `Failed to delete product (HTTP ${response.status})`);
       }
 
       if (productIdInput.value === id) {

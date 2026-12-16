@@ -53,3 +53,85 @@ web-ecommerce-project/
 ├── screenshots/
 ├── .gitignore
 └── README.md
+```
+
+---
+
+## How to Run Locally
+
+### Prerequisites
+- **Node.js** (v18+ recommended)
+- **MongoDB** (local service running on `127.0.0.1:27017` or MongoDB Atlas connection string)
+
+### Setup & Run
+1. Clone the repository and navigate to the `backend` folder:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file inside `backend/` based on `backend/.env.example`:
+   ```env
+   PORT=5000
+   MONGO_URI=mongodb://127.0.0.1:27017/neferu
+   ```
+4. Seed the database with the initial product catalog:
+   ```bash
+   npm run seed
+   ```
+5. Start the server:
+   ```bash
+   npm run dev
+   ```
+   *(Or `npm start` for production mode.)*
+6. Open **`http://localhost:5000`** in your browser.
+
+---
+
+## API Routes
+
+### Products (`/api/products`)
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/products` | List all products (supports optional filtering) |
+| `GET` | `/api/products/:id` | Get a single product by MongoDB `_id` |
+| `POST` | `/api/products` | Create a new product |
+| `PUT` | `/api/products/:id` | Update an existing product by `_id` |
+| `DELETE` | `/api/products/:id` | Delete a product by `_id` |
+
+### Orders (`/api/orders`)
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/orders` | List all submitted orders (newest first) |
+| `POST` | `/api/orders` | Create and persist a new customer order |
+
+### Health Check
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Verify server status |
+
+---
+
+## Screenshots (Light & Dark Mode)
+
+### Landing Page
+| Light Mode | Dark Mode |
+|---|---|
+| ![Landing Light](screenshots/landing-light.png) | ![Landing Dark](screenshots/landing-dark.png) |
+
+### Products Catalog
+| Light Mode | Dark Mode |
+|---|---|
+| ![Products Light](screenshots/products-light.png) | ![Products Dark](screenshots/products-dark.png) |
+
+### Shopping Cart & Checkout
+| Light Mode | Dark Mode |
+|---|---|
+| ![Cart Light](screenshots/cart-light.png) | ![Cart Dark](screenshots/cart-dark.png) |
+
+### About Us
+| Light Mode | Dark Mode |
+|---|---|
+| ![About Light](screenshots/about-light.png) | ![About Dark](screenshots/about-dark.png) |
