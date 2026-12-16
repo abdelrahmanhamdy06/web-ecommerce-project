@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manage Products | Neferu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="../assets/icons/favicon.ico" />
   <link rel="stylesheet" href="../css/variables.css" />
   <link rel="stylesheet" href="../css/global.css" />
@@ -11,25 +14,29 @@
 </head>
 <body>
   <!-- Unified Navbar -->
-  <header class="site-header">
-    <div class="navbar-container">
-      <a href="../index.html" class="navbar-logo">NEFERU</a>
-      <nav class="navbar-nav" aria-label="Main navigation">
-        <ul class="navbar-links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="products.html">Products</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="manage.html" class="active" aria-current="page">Manage</a></li>
-          <li><a href="cart.html">Cart</a></li>
-          <li><a href="auth.html">Account</a></li>
-        </ul>
-      </nav>
-      <div class="navbar-actions">
-        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-          Theme
-        </button>
+  <header class="site-header" id="top">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" class="nav-logo">NEFERU</a>
+
+      <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="manage.html" class="active" aria-current="page">Manage</a></li>
+        <li><a href="../index.html#locations">Locations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart-link" aria-label="Shopping cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <div id="authNavLink"></div>
+        <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main class="manage-page">
@@ -189,6 +196,8 @@
   </footer>
 
   <script src="../js/theme.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/auth.js"></script>
   <script src="../js/manage.js"></script>
 </body>
 </html>

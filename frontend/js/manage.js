@@ -90,7 +90,7 @@ function renderProducts(products) {
             </div>
           </td>
           <td>${safeCategory}</td>
-          <td>$${priceNumber}</td>
+          <td>${Number(item.price || 0).toLocaleString("en-US")} EGP</td>
           <td>
             <div class="manage-actions-cell">
               <button type="button" class="manage-btn manage-btn--edit" data-action="edit" data-id="${safeId}">
@@ -175,7 +175,7 @@ form.addEventListener("submit", async (event) => {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.message || `Request failed (HTTP ${response.status})`);
+      throw new Error(data.error || data.message || `Request failed (HTTP ${response.status})`);
     }
 
     resetForm();
@@ -218,7 +218,7 @@ tbody.addEventListener("click", async (event) => {
       const response = await fetch(`${API_BASE}/${id}`, { method: "DELETE" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.message || `Failed to delete product (HTTP ${response.status})`);
+        throw new Error(data.error || data.message || `Failed to delete product (HTTP ${response.status})`);
       }
 
       if (productIdInput.value === id) {
