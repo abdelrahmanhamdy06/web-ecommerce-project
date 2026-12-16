@@ -1,15 +1,34 @@
 // =========================================
 // cart.js - Cart logic, cart page rendering, Navbar badge
+// Phase 2: products come from the API and orders are saved through the API
 // =========================================
 
 const CART_KEY = "cart";
-const CART_SHIPPING_FEE = 60;
+const CART_SHIPPING_FEE = 60; // must match SHIPPING_FEE in backend/routes/orders.js
+const CART_API_BASE = "/api";
+
+// Products loaded from GET /api/products (used on the cart page only)
+let cartProducts = [];
 
 // ========== Data helpers ==========
 
+// Products are identified by their MongoDB _id
 function findProduct(id) {
-  if (typeof products === "undefined") return null; 
-  return products.find((p) => String(p.id) === String(id)) || null;
+  return cartProducts.find((p) => String(p._id) === String(id)) || null;
+}
+
+async function loadCartProducts() {
+  const res = await fetch(CART_API_BASE + "/products");
+  if (!res.ok) throw new Error("Failed to load products");
+  const data = await res.json();
+  cartProducts = Array.isArray(data) ? data : data.products || [];
+}
+
+// Remove cart items whose product no longer exists (e.g. old numeric ids from Phase 1)
+function removeUnknownItems() {
+  const cart = getCart();
+  const valid = cart.filter((i) => findProduct(i.id));
+  if (valid.length !== cart.length) saveCart(valid);
 }
 
 function getCart() {
@@ -95,7 +114,9 @@ function renderCart() {
     .filter((line) => line.product);
 
   const isEmpty = lines.length === 0;
-  document.getElementById("cart-empty").hidden = !isEmpty;
+  const emptyMsg = document.getElementById("cart-empty");
+  emptyMsg.textContent = "Your cart is empty.";
+  emptyMsg.hidden = !isEmpty;
   document.getElementById("cart-layout").hidden = isEmpty;
   if (isEmpty) document.getElementById("cart-checkout").hidden = true;
 
@@ -109,12 +130,12 @@ function renderCart() {
         <p class="cart-item-price">${formatPrice(product.price)}</p>
       </div>
       <div class="cart-item-qty">
-        <button type="button" class="cart-qty-btn" data-action="decrease" data-id="${product.id}" aria-label="Decrease quantity">-</button>
+        <button type="button" class="cart-qty-btn" data-action="decrease" data-id="${product._id}" aria-label="Decrease quantity">-</button>
         <span class="cart-qty-value">${qty}</span>
-        <button type="button" class="cart-qty-btn" data-action="increase" data-id="${product.id}" aria-label="Increase quantity">+</button>
+        <button type="button" class="cart-qty-btn" data-action="increase" data-id="${product._id}" aria-label="Increase quantity">+</button>
       </div>
       <p class="cart-item-subtotal">${formatPrice(product.price * qty)}</p>
-      <button type="button" class="cart-remove-btn" data-action="remove" data-id="${product.id}" aria-label="Remove ${product.name}">Remove</button>
+      <button type="button" class="cart-remove-btn" data-action="remove" data-id="${product._id}" aria-label="Remove ${product.name}">Remove</button>
     </article>`
     )
     .join("");
@@ -143,11 +164,27 @@ function handleCartClick(event) {
   renderCart();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function showCartMessage(text) {
+  const msg = document.getElementById("cart-empty");
+  msg.textContent = text;
+  msg.hidden = false;
+  document.getElementById("cart-layout").hidden = true;
+  document.getElementById("cart-checkout").hidden = true;
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
   const itemsBox = document.getElementById("cart-items");
   if (!itemsBox) return;
   itemsBox.addEventListener("click", handleCartClick);
-  renderCart();
+
+  document.getElementById("cart-layout").hidden = true; 
+  try {
+    await loadCartProducts();
+    if (cartProducts.length > 0) removeUnknownItems();
+    renderCart();
+  } catch (err) {
+    showCartMessage("Could not load your cart. Please make sure the server is running and try again.");
+  }
 });
 
 // ========== Checkout ==========
@@ -187,20 +224,55 @@ function showCheckoutForm() {
   document.getElementById("cart-name").focus({ preventScroll: true });
 }
 
-function handleCheckoutSubmit(event) {
+function showCheckoutError(message) {
+  document.getElementById("cart-form-error").textContent = message;
+}
+
+async function handleCheckoutSubmit(event) {
   event.preventDefault();
-  if (getCart().length === 0) return;
+  const form = event.currentTarget;
+  const cart = getCart();
+  showCheckoutError("");
+  if (cart.length === 0) return;
   if (!validateCheckoutForm()) return;
 
-  const orderNumber = "ORD-" + Date.now().toString().slice(-6);
-  clearCart();
-  event.target.reset();
-  renderCart();
+  const order = {
+    customerName: document.getElementById("cart-name").value.trim(),
+    phone: document.getElementById("cart-phone").value.replace(/[\s-]/g, ""),
+    address: document.getElementById("cart-address").value.trim(),
+    paymentMethod: document.getElementById("cart-payment").value,
+    items: cart.map((i) => ({ product: i.id, quantity: i.qty })),
+  };
 
-  document.getElementById("cart-checkout").hidden = true;
-  document.getElementById("cart-empty").hidden = true;
-  document.getElementById("cart-order-number").textContent = orderNumber;
-  document.getElementById("cart-success").hidden = false;
+  const submitBtn = form.querySelector(".cart-place-order-btn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Placing order...";
+
+  try {
+    const res = await fetch(CART_API_BASE + "/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Could not place your order.");
+
+    clearCart();
+    form.reset();
+    renderCart();
+
+    document.getElementById("cart-checkout").hidden = true;
+    document.getElementById("cart-empty").hidden = true;
+    document.getElementById("cart-order-number").textContent = data.orderNumber;
+    document.getElementById("cart-success").hidden = false;
+  } catch (err) {
+    showCheckoutError(
+      err.name === "TypeError" ? "Could not reach the server. Please try again." : err.message
+    );
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Place Order";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
